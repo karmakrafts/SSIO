@@ -63,7 +63,7 @@ kotlin {
     explicitApi()
     defaultCompilerOptions()
     withSourcesJar()
-    withAndroidLibrary("$group.vfs") {
+    withAndroidLibrary("$group.vfs", minSdk = libs.versions.androidMinSdk) {
         withDefaultHostTests()
         withDefaultDeviceTests()
     }

@@ -60,7 +60,7 @@ kotlin {
     explicitApi()
     defaultCompilerOptions()
     withSourcesJar()
-    withAndroidLibrary("$group.noop") {
+    withAndroidLibrary("$group.noop", minSdk = libs.versions.androidMinSdk) {
         withDefaultHostTests()
         withDefaultDeviceTests()
     }
