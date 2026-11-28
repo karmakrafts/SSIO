@@ -34,6 +34,9 @@ plugins {
 configureJava(libs.versions.javaCompile, libs.versions.javaTarget)
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
     defaultCompilerOptions()
     withJvm()
     withLinux()

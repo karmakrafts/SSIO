@@ -17,18 +17,14 @@
 package dev.karmakrafts.ssio
 
 import kotlinx.benchmark.Benchmark
-import kotlinx.benchmark.CommonBlackhole
-import kotlinx.benchmark.internal.KotlinxBenchmarkRuntimeInternalApi
+import kotlinx.benchmark.Blackhole
 import kotlinx.coroutines.runBlocking
 
-@OptIn(KotlinxBenchmarkRuntimeInternalApi::class)
 actual abstract class AsyncBenchmark<T> {
-    protected actual val blackHole: CommonBlackhole = CommonBlackhole()
-
-    actual abstract suspend fun run(): T
+    actual abstract suspend fun run(blackHole: Blackhole): T
 
     @Benchmark
-    fun invoke() = runBlocking {
-        blackHole.consume(run())
+    fun invoke(blackHole: Blackhole) = runBlocking {
+        blackHole.consume(run(blackHole))
     }
 }

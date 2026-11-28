@@ -20,7 +20,6 @@ import kotlinx.benchmark.Benchmark
 import kotlinx.benchmark.Blackhole
 import kotlinx.benchmark.Scope
 import kotlinx.benchmark.State
-import kotlinx.benchmark.internal.KotlinxBenchmarkRuntimeInternalApi
 import kotlinx.io.buffered
 import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.readByteArray
@@ -28,7 +27,6 @@ import kotlin.random.Random
 import kotlin.time.Clock
 import kotlinx.io.files.Path as KxioPath
 
-@OptIn(KotlinxBenchmarkRuntimeInternalApi::class)
 @State(Scope.Benchmark)
 open class ReadWriteMultipleFilesBenchmark {
     companion object {

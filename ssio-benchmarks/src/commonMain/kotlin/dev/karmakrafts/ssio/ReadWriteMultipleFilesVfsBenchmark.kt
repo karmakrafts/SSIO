@@ -20,16 +20,15 @@ import dev.karmakrafts.ssio.api.Path
 import dev.karmakrafts.ssio.api.buffered
 import dev.karmakrafts.ssio.api.use
 import dev.karmakrafts.ssio.vfs.AsyncVirtualFileSystem
+import kotlinx.benchmark.Blackhole
 import kotlinx.benchmark.Scope
 import kotlinx.benchmark.State
-import kotlinx.benchmark.internal.KotlinxBenchmarkRuntimeInternalApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.joinAll
 import kotlin.random.Random
 import kotlin.time.Clock
 
-@OptIn(KotlinxBenchmarkRuntimeInternalApi::class)
 @State(Scope.Benchmark)
 open class ReadWriteMultipleFilesVfsBenchmark : AsyncBenchmark<Unit>() {
     companion object {
@@ -42,7 +41,7 @@ open class ReadWriteMultipleFilesVfsBenchmark : AsyncBenchmark<Unit>() {
     val rand: Random = Random(Clock.System.now().epochSeconds)
     val vfs: AsyncVirtualFileSystem = AsyncVirtualFileSystem()
 
-    override suspend fun run() {
+    override suspend fun run(blackHole: Blackhole) {
         (0..<FILE_COUNT).map { index ->
             coroutineScope {
                 async {

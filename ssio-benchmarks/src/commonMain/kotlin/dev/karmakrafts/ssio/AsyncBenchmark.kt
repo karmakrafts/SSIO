@@ -16,11 +16,8 @@
 
 package dev.karmakrafts.ssio
 
-import kotlinx.benchmark.CommonBlackhole
-import kotlinx.benchmark.internal.KotlinxBenchmarkRuntimeInternalApi
+import kotlinx.benchmark.Blackhole
 
-@OptIn(KotlinxBenchmarkRuntimeInternalApi::class)
 expect abstract class AsyncBenchmark<T>() {
-    protected val blackHole: CommonBlackhole
-    abstract suspend fun run(): T
+    abstract suspend fun run(blackHole: Blackhole): T
 }

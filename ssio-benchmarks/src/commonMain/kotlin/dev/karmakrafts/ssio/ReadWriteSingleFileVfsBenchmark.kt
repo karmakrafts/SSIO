@@ -20,6 +20,7 @@ import dev.karmakrafts.ssio.api.Path
 import dev.karmakrafts.ssio.api.buffered
 import dev.karmakrafts.ssio.api.use
 import dev.karmakrafts.ssio.vfs.AsyncVirtualFileSystem
+import kotlinx.benchmark.Blackhole
 import kotlinx.benchmark.Scope
 import kotlinx.benchmark.State
 import kotlin.random.Random
@@ -35,7 +36,7 @@ open class ReadWriteSingleFileVfsBenchmark : AsyncBenchmark<ByteArray>() {
     val rand: Random = Random(Clock.System.now().epochSeconds)
     val vfs: AsyncVirtualFileSystem = AsyncVirtualFileSystem()
 
-    override suspend fun run(): ByteArray {
+    override suspend fun run(blackHole: Blackhole): ByteArray {
         vfs.sink(Path(FILE_NAME)).buffered().use { sink ->
             sink.writeByteArray(rand.nextBytes(BYTE_COUNT))
         }
