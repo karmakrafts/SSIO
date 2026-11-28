@@ -27,15 +27,17 @@ import dev.karmakrafts.ssio.api.getSegments
 import dev.karmakrafts.ssio.api.normalize
 import kotlinx.io.Buffer
 import kotlinx.io.files.FileMetadata
+import kotlin.concurrent.atomics.AtomicBoolean
 
 /**
  * A simple graph based virtual file system implementation.
  */
-class AsyncVirtualFileSystem( // @formatter:off
+public class AsyncVirtualFileSystem( // @formatter:off
     private val workingDirectory: Path = Path(Paths.separator),
     private val tempDirectory: Path = workingDirectory / "tmp"
 ) : AsyncFileSystem, AsyncCloseable { // @formatter:on
     private val rootNode: VfsDirectoryNode = VfsDirectoryNode(Paths.separator)
+    private val isClosed: AtomicBoolean = AtomicBoolean(false)
 
     override suspend fun getWorkingDirectory(): Path = workingDirectory
 
@@ -155,8 +157,9 @@ class AsyncVirtualFileSystem( // @formatter:off
     }
 
     override suspend fun close() {
+        if (!isClosed.compareAndSet(expectedValue = false, newValue = true)) return
         rootNode.clear()
     }
 
-    override fun closeAbruptly() = Unit // If we close abruptly, we can't clean up after ourselves
+    override fun closeAbruptly(): Unit = Unit // If we close abruptly, we can't clean up after ourselves
 }
