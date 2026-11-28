@@ -27,7 +27,7 @@ import java.nio.channels.WritableByteChannel
  * @param chunkSize the size of the chunks to write in each step, in kibibytes. Defaults to 64.
  * @return the [AsyncRawSink]
  */
-fun WritableByteChannel.asAsyncSink(chunkSize: Int = 64): AsyncRawSink =
+public fun WritableByteChannel.asAsyncSink(chunkSize: Int = 64): AsyncRawSink =
     Channels.newOutputStream(this).asAsyncSink(chunkSize)
 
 /**
@@ -35,4 +35,4 @@ fun WritableByteChannel.asAsyncSink(chunkSize: Int = 64): AsyncRawSink =
  *
  * @return the [RawSink]
  */
-fun WritableByteChannel.asSink(): RawSink = Channels.newOutputStream(this).asSink()
+public fun WritableByteChannel.asSink(): RawSink = Channels.newOutputStream(this).asSink()

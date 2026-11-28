@@ -23,4 +23,4 @@ import kotlinx.io.RawSink
  *
  * @return a blocking [RawSink] wrapping this [AsyncRawSink]
  */
-fun AsyncRawSink.asBlocking(): RawSink = BlockingRawSinkWrapper(this)
+public fun AsyncRawSink.asBlocking(): RawSink = BlockingRawSinkWrapper(this)

@@ -19,32 +19,32 @@ package dev.karmakrafts.ssio.api
 /**
  * Platform-specific path utilities and constants.
  */
-expect object Paths {
+public expect object Paths {
     /** Filesystem path separator for the current platform. */
-    val separator: String
+    public val separator: String
 
     /**
      * Drive separator for absolute paths.
      * On platforms like Windows, this will be `":"`,
      * on all other platforms it will be null.
      */
-    val driveSeparator: String?
+    public val driveSeparator: String?
 
     /**
      * Filesystem delimiter for indicating the current directory.
      * Will be `"."` on most platforms.
      */
-    val currentDirectoryDelimiter: String
+    public val currentDirectoryDelimiter: String
 
     /**
      * Filesystem delimiter for indicating the parent directory.
      * Will be `".."` on most platforms.
      */
-    val parentDirectoryDelimiter: String
+    public val parentDirectoryDelimiter: String
 
     /**
      * Standard delimiter used before file extensions.
      * Will be `"."` on most platforms.
      */
-    val extensionDelimiter: String
+    public val extensionDelimiter: String
 }

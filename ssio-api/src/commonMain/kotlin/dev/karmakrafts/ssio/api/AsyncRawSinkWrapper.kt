@@ -73,4 +73,4 @@ private class AsyncRawSinkWrapper( // @formatter:off
  * @param chunkSize The size of the chunks emitted between yields in bytes.
  * @return an [AsyncRawSink] that delegates to this [RawSink].
  */
-fun RawSink.asAsync(chunkSize: Int = 64): AsyncRawSink = AsyncRawSinkWrapper(this, chunkSize)
+public fun RawSink.asAsync(chunkSize: Int = 64): AsyncRawSink = AsyncRawSinkWrapper(this, chunkSize)

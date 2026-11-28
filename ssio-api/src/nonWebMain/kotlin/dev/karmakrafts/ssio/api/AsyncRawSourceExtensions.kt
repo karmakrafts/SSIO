@@ -23,4 +23,4 @@ import kotlinx.io.RawSource
  *
  * @return a blocking [RawSource] wrapping this [AsyncRawSource]
  */
-fun AsyncRawSource.asBlocking(): RawSource = BlockingRawSourceWrapper(this)
+public fun AsyncRawSource.asBlocking(): RawSource = BlockingRawSourceWrapper(this)

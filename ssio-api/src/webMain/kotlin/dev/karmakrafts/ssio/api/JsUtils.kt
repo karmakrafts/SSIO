@@ -16,9 +16,6 @@
 
 package dev.karmakrafts.ssio.api
 
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.js
-
 private external interface Process {
     val platform: String
 }

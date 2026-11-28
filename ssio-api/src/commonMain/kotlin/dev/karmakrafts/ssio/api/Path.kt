@@ -25,17 +25,17 @@ import kotlinx.io.files.Path as KxioPath
  * Implementations are provided per platform via the `expect/actual` mechanism.
  */
 @JvmInline
-value class Path(private val value: String) {
-    val isAbsolute: Boolean
+public value class Path(private val value: String) {
+    public val isAbsolute: Boolean
         get() = value.startsWith(Paths.separator) || getDriveLetter() != null
 
-    val parent: Path?
+    public val parent: Path?
         get() {
             if (Paths.separator !in value) return null
             return Path(value.substringBeforeLast(Paths.separator))
         }
 
-    val name: String
+    public val name: String
         get() {
             return if (Paths.separator in value) value.substringAfterLast(Paths.separator)
             else value
@@ -49,14 +49,14 @@ value class Path(private val value: String) {
  *
  * @return the corresponding kotlinx-io [KxioPath] representing the same filesystem path.
  */
-expect fun Path.toKxio(): KxioPath
+public expect fun Path.toKxio(): KxioPath
 
 /**
  * Converts kotlinx-io's [KxioPath] to SSIO's [Path].
  *
  * @return the corresponding SSIO [Path] representing the same filesystem path.
  */
-expect fun KxioPath.toSsio(): Path
+public expect fun KxioPath.toSsio(): Path
 
 /**
  * Creates a new sub-path from the given base path and path segments.
@@ -67,7 +67,7 @@ expect fun KxioPath.toSsio(): Path
  *  Segments must not contain [Paths.separator]. `.` and `..` are allowed as segments.
  * @return A new Path instance
  */
-fun Path(base: Path, vararg segments: String): Path {
+public fun Path(base: Path, vararg segments: String): Path {
     var rawBase = base.toString()
     val cleanSegments = segments.filterNot(String::isEmpty)
     return Path(
@@ -75,7 +75,7 @@ fun Path(base: Path, vararg segments: String): Path {
             rawBase.isEmpty() -> cleanSegments.joinToString(Paths.separator)
             rawBase == Paths.separator -> "${Paths.separator}${cleanSegments.joinToString(Paths.separator)}"
             else -> {
-                if(rawBase.endsWith(Paths.separator)) rawBase = rawBase.dropLast(1)
+                if (rawBase.endsWith(Paths.separator)) rawBase = rawBase.dropLast(1)
                 "$rawBase${Paths.separator}${cleanSegments.joinToString(Paths.separator)}"
             }
         }
@@ -92,14 +92,14 @@ fun Path(base: Path, vararg segments: String): Path {
  *  Segments must not contain [Paths.separator]. `.` and `..` are allowed as segments.
  * @return A new Path instance
  */
-fun Path(base: String, vararg segments: String): Path = Path(Path(base), *segments)
+public fun Path(base: String, vararg segments: String): Path = Path(Path(base), *segments)
 
 /**
  * Splits this path into its non-empty name segments.
  *
  * @return a list of path name elements excluding empty segments that may result from leading/trailing separators.
  */
-fun Path.getSegments(): List<String> = toString().split(Paths.separator).filterNot(String::isEmpty)
+public fun Path.getSegments(): List<String> = toString().split(Paths.separator).filterNot(String::isEmpty)
 
 /**
  * Normalizes this path by evaluating any `.` and `..` elements.
@@ -108,7 +108,7 @@ fun Path.getSegments(): List<String> = toString().split(Paths.separator).filterN
  *
  * @return The normalized form of this Path.
  */
-fun Path.normalize(): Path {
+public fun Path.normalize(): Path {
     val normalized = ArrayDeque<String>()
     val segments = toString().split(Paths.separator).filterNot(String::isEmpty)
     val driveLetter = getDriveLetter()
@@ -135,7 +135,7 @@ fun Path.normalize(): Path {
  * @return The drive letter associated with this path if present,
  *  null otherwise.
  */
-fun Path.getDriveLetter(): String? {
+public fun Path.getDriveLetter(): String? {
     val separator = Paths.driveSeparator ?: return null
     val value = toString()
     return when {
@@ -150,7 +150,7 @@ fun Path.getDriveLetter(): String? {
  * @param other The segment to append to this path. Must not contain [Paths.separator].
  * @return A new Path representing the concatenation of this path and [other].
  */
-operator fun Path.div(other: String): Path = Path(this, other)
+public operator fun Path.div(other: String): Path = Path(this, other)
 
 /**
  * Joins this path with all segments of [other].
@@ -158,18 +158,18 @@ operator fun Path.div(other: String): Path = Path(this, other)
  * @param other The path whose segments will be appended to this path.
  * @return A new Path representing the concatenation of this path and [other].
  */
-operator fun Path.div(other: Path): Path = Path(this, *other.getSegments().toTypedArray())
+public operator fun Path.div(other: Path): Path = Path(this, *other.getSegments().toTypedArray())
 
 /**
  * Returns the filename without its last extension (e.g., `file` from `file.txt`).
  *
  * @return the filename without the last extension segment.
  */
-fun Path.getFileNameWithoutExtension(): String = name.substringAfterLast(Paths.extensionDelimiter, name)
+public fun Path.getFileNameWithoutExtension(): String = name.substringAfterLast(Paths.extensionDelimiter, name)
 
 /**
  * Returns the last extension of the filename (e.g., `txt` from `file.txt`).
  *
  * @return the last extension segment of the filename, or an empty string if no dot is present.
  */
-fun Path.getExtension(): String = name.substringBeforeLast(Paths.extensionDelimiter, "")
+public fun Path.getExtension(): String = name.substringBeforeLast(Paths.extensionDelimiter, "")

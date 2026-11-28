@@ -18,9 +18,6 @@
 
 package dev.karmakrafts.ssio.api
 
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.js
-
 private const val BROWSER_SEPARATOR: String = "/"
 
 // We do this because we cannot suspend for retrieving the separator
@@ -31,10 +28,10 @@ private fun getPathSeparator(): String {
     else BROWSER_SEPARATOR
 }
 
-actual object Paths {
-    actual val separator: String = getPathSeparator()
-    actual val driveSeparator: String? = null
-    actual val currentDirectoryDelimiter: String = "."
-    actual val parentDirectoryDelimiter: String = ".."
-    actual val extensionDelimiter: String = "."
+public actual object Paths {
+    public actual val separator: String = getPathSeparator()
+    public actual val driveSeparator: String? = null
+    public actual val currentDirectoryDelimiter: String = "."
+    public actual val parentDirectoryDelimiter: String = ".."
+    public actual val extensionDelimiter: String = "."
 }

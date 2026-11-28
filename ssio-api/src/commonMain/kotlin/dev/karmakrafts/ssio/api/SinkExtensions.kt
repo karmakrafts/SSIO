@@ -25,7 +25,7 @@ import kotlinx.io.writeIntLe
  * @param list the list to write
  * @param writer the writer to use for writing each element
  */
-inline fun <T> Sink.writeList(list: List<T>, writer: Sink.(T) -> Unit) {
+public inline fun <T> Sink.writeList(list: List<T>, writer: Sink.(T) -> Unit) {
     writeInt(list.size)
     for (value in list) writer(value)
 }
@@ -36,7 +36,7 @@ inline fun <T> Sink.writeList(list: List<T>, writer: Sink.(T) -> Unit) {
  * @param list the list to write
  * @param writer the writer to use for writing each element
  */
-inline fun <T> Sink.writeListLe(list: List<T>, writer: Sink.(T) -> Unit) {
+public inline fun <T> Sink.writeListLe(list: List<T>, writer: Sink.(T) -> Unit) {
     writeIntLe(list.size)
     for (value in list) writer(value)
 }
@@ -48,7 +48,7 @@ inline fun <T> Sink.writeListLe(list: List<T>, writer: Sink.(T) -> Unit) {
  * @param keyWriter the writer to use for writing each key
  * @param valueWriter the writer to use for writing each value
  */
-inline fun <K, V> Sink.writeMap(map: Map<K, V>, keyWriter: Sink.(K) -> Unit, valueWriter: Sink.(V) -> Unit) {
+public inline fun <K, V> Sink.writeMap(map: Map<K, V>, keyWriter: Sink.(K) -> Unit, valueWriter: Sink.(V) -> Unit) {
     writeInt(map.size)
     for ((key, value) in map) {
         keyWriter(key)
@@ -63,7 +63,7 @@ inline fun <K, V> Sink.writeMap(map: Map<K, V>, keyWriter: Sink.(K) -> Unit, val
  * @param keyWriter the writer to use for writing each key
  * @param valueWriter the writer to use for writing each value
  */
-inline fun <K, V> Sink.writeMapLe(map: Map<K, V>, keyWriter: Sink.(K) -> Unit, valueWriter: Sink.(V) -> Unit) {
+public inline fun <K, V> Sink.writeMapLe(map: Map<K, V>, keyWriter: Sink.(K) -> Unit, valueWriter: Sink.(V) -> Unit) {
     writeIntLe(map.size)
     for ((key, value) in map) {
         keyWriter(key)

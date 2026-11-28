@@ -18,4 +18,4 @@ package dev.karmakrafts.ssio.api
 
 @RequiresOptIn(message = "The API you are trying to use is internal and may change at any time")
 @Target(AnnotationTarget.CLASS, AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY, AnnotationTarget.TYPEALIAS)
-annotation class InternalSsioApi
+public annotation class InternalSsioApi

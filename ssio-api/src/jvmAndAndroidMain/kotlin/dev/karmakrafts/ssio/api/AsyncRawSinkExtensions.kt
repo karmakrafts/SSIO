@@ -31,7 +31,7 @@ import java.nio.channels.WritableByteChannel
  *
  * @return the [OutputStream]
  */
-fun AsyncRawSink.asOutputStream(): OutputStream = asBlocking().buffered().asOutputStream()
+public fun AsyncRawSink.asOutputStream(): OutputStream = asBlocking().buffered().asOutputStream()
 
 /**
  * Returns a [WritableByteChannel] that writes to this [AsyncRawSink] by blocking the current thread.
@@ -40,4 +40,4 @@ fun AsyncRawSink.asOutputStream(): OutputStream = asBlocking().buffered().asOutp
  *
  * @return the [WritableByteChannel]
  */
-fun AsyncRawSink.asByteChannel(): WritableByteChannel = asBlocking().buffered().asByteChannel()
+public fun AsyncRawSink.asByteChannel(): WritableByteChannel = asBlocking().buffered().asByteChannel()

@@ -27,7 +27,7 @@ import java.nio.channels.ReadableByteChannel
  * @param chunkSize the size of the chunks to read in each step, in kibibytes. Defaults to 64.
  * @return the [AsyncRawSource]
  */
-fun ReadableByteChannel.asAsyncSource(chunkSize: Int = 64): AsyncRawSource =
+public fun ReadableByteChannel.asAsyncSource(chunkSize: Int = 64): AsyncRawSource =
     Channels.newInputStream(this).asAsyncSource(chunkSize)
 
 /**
@@ -35,4 +35,4 @@ fun ReadableByteChannel.asAsyncSource(chunkSize: Int = 64): AsyncRawSource =
  *
  * @return the [RawSource]
  */
-fun ReadableByteChannel.asSource(): RawSource = Channels.newInputStream(this).asSource()
+public fun ReadableByteChannel.asSource(): RawSource = Channels.newInputStream(this).asSource()

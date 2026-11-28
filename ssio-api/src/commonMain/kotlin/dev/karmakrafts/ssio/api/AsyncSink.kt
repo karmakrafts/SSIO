@@ -25,105 +25,105 @@ import kotlinx.io.bytestring.ByteString
  * numeric primitives and `ByteArray`/`ByteString` data. Implementations may buffer
  * writes and should be coroutine-friendly.
  */
-interface AsyncSink : AsyncRawSink {
+public interface AsyncSink : AsyncRawSink {
     /**
      * Forces any buffered data to be emitted to the underlying [AsyncRawSink]
      * without closing it.
      */
-    suspend fun emit()
+    public suspend fun emit()
 
     /** Writes a single signed 8-bit value. */
-    suspend fun writeByte(value: Byte)
+    public suspend fun writeByte(value: Byte)
 
     /** Writes a single signed 16-bit value, big-endian unless documented otherwise. */
-    suspend fun writeShort(value: Short)
+    public suspend fun writeShort(value: Short)
 
     /** Writes a single signed 32-bit value, big-endian unless documented otherwise. */
-    suspend fun writeInt(value: Int)
+    public suspend fun writeInt(value: Int)
 
     /** Writes a single signed 64-bit value, big-endian unless documented otherwise. */
-    suspend fun writeLong(value: Long)
+    public suspend fun writeLong(value: Long)
 
     /** Writes a single signed 16-bit value, little-endian unless documented otherwise. */
-    suspend fun writeShortLe(value: Short)
+    public suspend fun writeShortLe(value: Short)
 
     /** Writes a single signed 32-bit value, little-endian unless documented otherwise. */
-    suspend fun writeIntLe(value: Int)
+    public suspend fun writeIntLe(value: Int)
 
     /** Writes a single signed 64-bit value, little-endian unless documented otherwise. */
-    suspend fun writeLongLe(value: Long)
+    public suspend fun writeLongLe(value: Long)
 
     /** Writes a [ByteString] slice in range [startIndex), [endIndex). */
-    suspend fun writeByteString(value: ByteString, startIndex: Int = 0, endIndex: Int = value.size)
+    public suspend fun writeByteString(value: ByteString, startIndex: Int = 0, endIndex: Int = value.size)
 
     /** Writes a [ByteArray] slice in range [startIndex), [endIndex). */
-    suspend fun writeByteArray(value: ByteArray, startIndex: Int = 0, endIndex: Int = value.size)
+    public suspend fun writeByteArray(value: ByteArray, startIndex: Int = 0, endIndex: Int = value.size)
 }
 
 /** Writes an unsigned 8-bit value. */
-suspend inline fun AsyncSink.writeUByte(value: UByte) = writeByte(value.toByte())
+public suspend inline fun AsyncSink.writeUByte(value: UByte): Unit = writeByte(value.toByte())
 
 /** Writes an unsigned 16-bit value. */
-suspend inline fun AsyncSink.writeUShort(value: UShort) = writeShort(value.toShort())
+public suspend inline fun AsyncSink.writeUShort(value: UShort): Unit = writeShort(value.toShort())
 
 /** Writes an unsigned 32-bit value. */
-suspend inline fun AsyncSink.writeUInt(value: UInt) = writeInt(value.toInt())
+public suspend inline fun AsyncSink.writeUInt(value: UInt): Unit = writeInt(value.toInt())
 
 /** Writes an unsigned 64-bit value. */
-suspend inline fun AsyncSink.writeULong(value: ULong) = writeLong(value.toLong())
+public suspend inline fun AsyncSink.writeULong(value: ULong): Unit = writeLong(value.toLong())
 
 /** Writes a 32-bit IEEE-754 floating-point value. */
-suspend inline fun AsyncSink.writeFloat(value: Float) = writeInt(value.toBits())
+public suspend inline fun AsyncSink.writeFloat(value: Float): Unit = writeInt(value.toBits())
 
 /** Writes a 64-bit IEEE-754 floating-point value. */
-suspend inline fun AsyncSink.writeDouble(value: Double) = writeLong(value.toBits())
+public suspend inline fun AsyncSink.writeDouble(value: Double): Unit = writeLong(value.toBits())
 
 /** Writes an unsigned 16-bit value as little endian. */
-suspend inline fun AsyncSink.writeUShortLe(value: UShort) = writeShortLe(value.toShort())
+public suspend inline fun AsyncSink.writeUShortLe(value: UShort): Unit = writeShortLe(value.toShort())
 
 /** Writes an unsigned 32-bit value as little endian. */
-suspend inline fun AsyncSink.writeUIntLe(value: UInt) = writeIntLe(value.toInt())
+public suspend inline fun AsyncSink.writeUIntLe(value: UInt): Unit = writeIntLe(value.toInt())
 
 /** Writes an unsigned 64-bit value as little endian. */
-suspend inline fun AsyncSink.writeULongLe(value: ULong) = writeLongLe(value.toLong())
+public suspend inline fun AsyncSink.writeULongLe(value: ULong): Unit = writeLongLe(value.toLong())
 
 /** Writes a 32-bit IEEE-754 floating-point value as little endian. */
-suspend inline fun AsyncSink.writeFloatLe(value: Float) = writeIntLe(value.toBits())
+public suspend inline fun AsyncSink.writeFloatLe(value: Float): Unit = writeIntLe(value.toBits())
 
 /** Writes a 64-bit IEEE-754 floating-point value as little endian. */
-suspend inline fun AsyncSink.writeDoubleLe(value: Double) = writeLongLe(value.toBits())
+public suspend inline fun AsyncSink.writeDoubleLe(value: Double): Unit = writeLongLe(value.toBits())
 
 /** Writes a UTF-8 encoded [value] without length prefix. */
-suspend inline fun AsyncSink.writeString(value: String) {
+public suspend inline fun AsyncSink.writeString(value: String) {
     writeByteArray(value.encodeToByteArray())
 }
 
 /** Writes the length of [value] followed by its UTF-8 bytes. */
-suspend inline fun AsyncSink.writePrefixedString(value: String) {
+public suspend inline fun AsyncSink.writePrefixedString(value: String) {
     writeInt(value.length)
     writeByteArray(value.encodeToByteArray())
 }
 
 /** Writes the length of [value] as little endian followed by its UTF-8 bytes. */
-suspend inline fun AsyncSink.writePrefixedStringLe(value: String) {
+public suspend inline fun AsyncSink.writePrefixedStringLe(value: String) {
     writeIntLe(value.length)
     writeByteArray(value.encodeToByteArray())
 }
 
 /** Writes a list size followed by elements encoded with [writer]. */
-suspend inline fun <T> AsyncSink.writeList(list: List<T>, writer: AsyncSink.(T) -> Unit) {
+public suspend inline fun <T> AsyncSink.writeList(list: List<T>, writer: AsyncSink.(T) -> Unit) {
     writeInt(list.size)
     for (value in list) writer(value)
 }
 
 /** Writes a list size as little endian followed by elements encoded with [writer]. */
-suspend inline fun <T> AsyncSink.writeListLe(list: List<T>, writer: AsyncSink.(T) -> Unit) {
+public suspend inline fun <T> AsyncSink.writeListLe(list: List<T>, writer: AsyncSink.(T) -> Unit) {
     writeIntLe(list.size)
     for (value in list) writer(value)
 }
 
 /** Writes a map size followed by key/value pairs encoded with [keyWriter] and [valueWriter]. */
-suspend inline fun <K, V> AsyncSink.writeMap(
+public suspend inline fun <K, V> AsyncSink.writeMap(
     map: Map<K, V>, keyWriter: AsyncSink.(K) -> Unit, valueWriter: AsyncSink.(V) -> Unit
 ) {
     writeInt(map.size)
@@ -134,7 +134,7 @@ suspend inline fun <K, V> AsyncSink.writeMap(
 }
 
 /** Writes a map size as little endian followed by key/value pairs encoded with [keyWriter] and [valueWriter]. */
-suspend inline fun <K, V> AsyncSink.writeMapLe(
+public suspend inline fun <K, V> AsyncSink.writeMapLe(
     map: Map<K, V>, keyWriter: AsyncSink.(K) -> Unit, valueWriter: AsyncSink.(V) -> Unit
 ) {
     writeIntLe(map.size)

@@ -25,7 +25,7 @@ import kotlinx.io.readIntLe
  * @param reader the reader to use for reading each element
  * @return the list of read elements
  */
-inline fun <T> Source.readList(reader: Source.() -> T): List<T> {
+public inline fun <T> Source.readList(reader: Source.() -> T): List<T> {
     val size = readInt()
     return if (size == 0) emptyList()
     else (0..<size).map { reader() }
@@ -37,7 +37,7 @@ inline fun <T> Source.readList(reader: Source.() -> T): List<T> {
  * @param reader the reader to use for reading each element
  * @return the list of read elements
  */
-inline fun <T> Source.readListLe(reader: Source.() -> T): List<T> {
+public inline fun <T> Source.readListLe(reader: Source.() -> T): List<T> {
     val size = readIntLe()
     return if (size == 0) emptyList()
     else (0..<size).map { reader() }
@@ -50,7 +50,7 @@ inline fun <T> Source.readListLe(reader: Source.() -> T): List<T> {
  * @param valueReader the reader to use for reading each value
  * @return the map of read entries
  */
-inline fun <K, V> Source.readMap(keyReader: Source.() -> K, valueReader: Source.() -> V): Map<K, V> {
+public inline fun <K, V> Source.readMap(keyReader: Source.() -> K, valueReader: Source.() -> V): Map<K, V> {
     val size = readInt()
     return if (size == 0) emptyMap()
     else (0..<size).associate { keyReader() to valueReader() }
@@ -63,7 +63,7 @@ inline fun <K, V> Source.readMap(keyReader: Source.() -> K, valueReader: Source.
  * @param valueReader the reader to use for reading each value
  * @return the map of read entries
  */
-inline fun <K, V> Source.readMapLe(keyReader: Source.() -> K, valueReader: Source.() -> V): Map<K, V> {
+public inline fun <K, V> Source.readMapLe(keyReader: Source.() -> K, valueReader: Source.() -> V): Map<K, V> {
     val size = readIntLe()
     return if (size == 0) emptyMap()
     else (0..<size).associate { keyReader() to valueReader() }

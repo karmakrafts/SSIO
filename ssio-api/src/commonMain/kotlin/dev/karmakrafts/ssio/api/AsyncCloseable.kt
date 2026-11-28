@@ -22,13 +22,13 @@ import kotlinx.coroutines.withContext
 /**
  * A resource that can be closed asynchronously.
  */
-interface AsyncCloseable {
+public interface AsyncCloseable {
     /**
      * Closes the resource asynchronously.
      *
      * This method should release any resources held by the object.
      */
-    suspend fun close()
+    public suspend fun close()
 
     /**
      * Closes the resource abruptly, without waiting for pending operations to complete.
@@ -36,7 +36,7 @@ interface AsyncCloseable {
      * This method is intended to be used in cases where a quick shutdown is required,
      * potentially leaving the resource in an inconsistent state.
      */
-    fun closeAbruptly()
+    public fun closeAbruptly()
 }
 
 /**
@@ -46,7 +46,7 @@ interface AsyncCloseable {
  * @param block the block to execute.
  * @return the result of the [block].
  */
-suspend inline fun <T : AsyncCloseable, R> T.use(block: suspend (T) -> R): R {
+public suspend inline fun <T : AsyncCloseable, R> T.use(block: suspend (T) -> R): R {
     return try {
         block(this)
     }

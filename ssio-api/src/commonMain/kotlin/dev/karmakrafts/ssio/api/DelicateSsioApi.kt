@@ -23,4 +23,4 @@ package dev.karmakrafts.ssio.api
  */
 @RequiresOptIn(message = "The SSIO API you are trying to use can be brittle or dangerous")
 @Retention(AnnotationRetention.BINARY)
-annotation class DelicateSsioApi
+public annotation class DelicateSsioApi

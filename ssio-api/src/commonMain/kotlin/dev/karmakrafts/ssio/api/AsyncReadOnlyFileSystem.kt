@@ -23,14 +23,14 @@ import kotlinx.io.files.FileMetadata
  *
  * Provides non-blocking primitives for reading files and querying filesystem state.
  */
-interface AsyncReadOnlyFileSystem {
+public interface AsyncReadOnlyFileSystem {
     /**
      * Opens a raw source for reading file contents at [path].
      *
      * @param path the path to the file to open.
      * @return an [AsyncRawSource] for reading from the file.
      */
-    suspend fun source(path: Path): AsyncRawSource
+    public suspend fun source(path: Path): AsyncRawSource
 
     /**
      * Returns true if a file or directory exists at [path].
@@ -38,7 +38,7 @@ interface AsyncReadOnlyFileSystem {
      * @param path the path to check for existence.
      * @return `true` if the path exists, `false` otherwise.
      */
-    suspend fun exists(path: Path): Boolean
+    public suspend fun exists(path: Path): Boolean
 
     /**
      * Resolves [path] to an absolute/normalized path in this filesystem.
@@ -46,7 +46,7 @@ interface AsyncReadOnlyFileSystem {
      * @param path the path to resolve.
      * @return the resolved [Path].
      */
-    suspend fun resolve(path: Path): Path
+    public suspend fun resolve(path: Path): Path
 
     /**
      * Returns metadata for [path], or null if it doesn't exist.
@@ -54,7 +54,7 @@ interface AsyncReadOnlyFileSystem {
      * @param path the path to query metadata for.
      * @return a [FileMetadata] instance if the path exists, or `null` otherwise.
      */
-    suspend fun metadataOrNull(path: Path): FileMetadata?
+    public suspend fun metadataOrNull(path: Path): FileMetadata?
 
     /**
      * Lists entries inside the directory at [path].
@@ -62,5 +62,5 @@ interface AsyncReadOnlyFileSystem {
      * @param path the path to the directory to list entries from.
      * @return a [List] of [Path] objects representing the entries in the directory.
      */
-    suspend fun list(path: Path): List<Path>
+    public suspend fun list(path: Path): List<Path>
 }

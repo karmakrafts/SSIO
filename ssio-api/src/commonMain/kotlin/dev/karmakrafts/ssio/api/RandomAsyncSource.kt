@@ -26,7 +26,7 @@ import kotlin.time.Clock
  * A source which provides a never ending stream of pseudo-random bytes,
  * providing by an underlying thread-local [Random] instance.
  */
-object RandomAsyncSource : AsyncRawSource {
+public object RandomAsyncSource : AsyncRawSource {
     private const val CHUNK_SIZE: Int = 64 // One typical cache line
 
     private class Context( // @formatter:off
@@ -51,7 +51,7 @@ object RandomAsyncSource : AsyncRawSource {
         return writtenTotal
     }
 
-    override suspend fun close() = Unit
+    override suspend fun close(): Unit = Unit
 
-    override fun closeAbruptly() = Unit
+    override fun closeAbruptly(): Unit = Unit
 }

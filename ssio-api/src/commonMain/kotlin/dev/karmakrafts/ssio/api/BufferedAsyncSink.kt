@@ -205,7 +205,7 @@ private class SynchronizedBufferedAsyncSink(
  * @param bufferSize maximum in-memory buffer size before emitting to the underlying sink
  * @param synchronized if true, serializes access with a mutex for thread-safety
  */
-fun AsyncRawSink.buffered( // @formatter:off
+public fun AsyncRawSink.buffered( // @formatter:off
     bufferSize: Long = 4096,
     synchronized: Boolean = false
 ): AsyncSink { // @formatter:on

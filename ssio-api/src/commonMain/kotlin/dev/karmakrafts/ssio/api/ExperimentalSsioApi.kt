@@ -24,4 +24,4 @@ package dev.karmakrafts.ssio.api
 @Target(
     AnnotationTarget.CLASS, AnnotationTarget.FUNCTION, AnnotationTarget.TYPEALIAS, AnnotationTarget.ANNOTATION_CLASS
 )
-annotation class ExperimentalSsioApi
+public annotation class ExperimentalSsioApi

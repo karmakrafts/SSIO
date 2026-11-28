@@ -265,7 +265,7 @@ private class SynchronizedBufferedAsyncSource( // @formatter:off
  * @param bufferSize maximum in-memory buffer size for prefetched bytes
  * @param synchronized if true, serializes access with a mutex for thread-safety
  */
-fun AsyncRawSource.buffered( // @formatter:off
+public fun AsyncRawSource.buffered( // @formatter:off
     bufferSize: Long = 4096,
     synchronized: Boolean = false
 ): AsyncSource { // @formatter:on

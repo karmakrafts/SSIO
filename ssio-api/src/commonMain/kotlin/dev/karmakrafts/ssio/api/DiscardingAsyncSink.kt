@@ -22,32 +22,32 @@ import kotlinx.io.bytestring.ByteString
 /**
  * A sink which voids any data that's piped into it.
  */
-object DiscardingAsyncSink : AsyncSink {
-    override suspend fun emit() = Unit
+public object DiscardingAsyncSink : AsyncSink {
+    override suspend fun emit(): Unit = Unit
 
-    override suspend fun writeByte(value: Byte) = Unit
+    override suspend fun writeByte(value: Byte): Unit = Unit
 
-    override suspend fun writeShort(value: Short) = Unit
+    override suspend fun writeShort(value: Short): Unit = Unit
 
-    override suspend fun writeInt(value: Int) = Unit
+    override suspend fun writeInt(value: Int): Unit = Unit
 
-    override suspend fun writeLong(value: Long) = Unit
+    override suspend fun writeLong(value: Long): Unit = Unit
 
-    override suspend fun writeShortLe(value: Short) = Unit
+    override suspend fun writeShortLe(value: Short): Unit = Unit
 
-    override suspend fun writeIntLe(value: Int) = Unit
+    override suspend fun writeIntLe(value: Int): Unit = Unit
 
-    override suspend fun writeLongLe(value: Long) = Unit
+    override suspend fun writeLongLe(value: Long): Unit = Unit
 
-    override suspend fun writeByteString(value: ByteString, startIndex: Int, endIndex: Int) = Unit
+    override suspend fun writeByteString(value: ByteString, startIndex: Int, endIndex: Int): Unit = Unit
 
-    override suspend fun writeByteArray(value: ByteArray, startIndex: Int, endIndex: Int) = Unit
+    override suspend fun writeByteArray(value: ByteArray, startIndex: Int, endIndex: Int): Unit = Unit
 
-    override suspend fun write(source: Buffer, byteCount: Long) = Unit
+    override suspend fun write(source: Buffer, byteCount: Long): Unit = Unit
 
-    override suspend fun flush() = Unit
+    override suspend fun flush(): Unit = Unit
 
-    override suspend fun close() = Unit
+    override suspend fun close(): Unit = Unit
 
-    override fun closeAbruptly() = Unit
+    override fun closeAbruptly(): Unit = Unit
 }

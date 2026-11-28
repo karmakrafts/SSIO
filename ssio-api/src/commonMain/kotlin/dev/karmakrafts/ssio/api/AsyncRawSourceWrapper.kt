@@ -71,4 +71,4 @@ private class AsyncRawSourceWrapper( // @formatter:off
  *
  * @return an [AsyncRawSource] that delegates to this [RawSource].
  */
-fun RawSource.asAsync(chunkSize: Int = 64): AsyncRawSource = AsyncRawSourceWrapper(this, chunkSize)
+public fun RawSource.asAsync(chunkSize: Int = 64): AsyncRawSource = AsyncRawSourceWrapper(this, chunkSize)

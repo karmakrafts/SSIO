@@ -25,108 +25,108 @@ import kotlinx.io.bytestring.ByteString
  * numeric primitives and `ByteArray`/`ByteString` data. Implementations may buffer
  * reads and should be coroutine-friendly.
  */
-interface AsyncSource : AsyncRawSource {
+public interface AsyncSource : AsyncRawSource {
     /**
      * Suspends until [predicate] returns true or end-of-stream is reached.
      * Returns a [Result] indicating success and whether the condition was met.
      */
-    suspend fun await(predicate: AwaitPredicate): Result<Boolean>
+    public suspend fun await(predicate: AwaitPredicate): Result<Boolean>
 
     /** Same as [await] but throws on failures. */
-    suspend fun awaitOrThrow(predicate: AwaitPredicate) = await(predicate).getOrThrow()
+    public suspend fun awaitOrThrow(predicate: AwaitPredicate): Boolean = await(predicate).getOrThrow()
 
     /** Reads a single signed 8-bit value. */
-    suspend fun readByte(): Byte
+    public suspend fun readByte(): Byte
 
     /** Reads a single signed 16-bit value, big-endian unless documented otherwise. */
-    suspend fun readShort(): Short
+    public suspend fun readShort(): Short
 
     /** Reads a single signed 32-bit value, big-endian unless documented otherwise. */
-    suspend fun readInt(): Int
+    public suspend fun readInt(): Int
 
     /** Reads a single signed 64-bit value, big-endian unless documented otherwise. */
-    suspend fun readLong(): Long
+    public suspend fun readLong(): Long
 
     /** Reads a single signed 16-bit value, little-endian unless documented otherwise. */
-    suspend fun readShortLe(): Short
+    public suspend fun readShortLe(): Short
 
     /** Reads a single signed 32-bit value, little-endian unless documented otherwise. */
-    suspend fun readIntLe(): Int
+    public suspend fun readIntLe(): Int
 
     /** Reads a single signed 64-bit value, little-endian unless documented otherwise. */
-    suspend fun readLongLe(): Long
+    public suspend fun readLongLe(): Long
 
     /** Reads exactly [byteCount] bytes as a [ByteString]. */
-    suspend fun readByteString(byteCount: Int): ByteString
+    public suspend fun readByteString(byteCount: Int): ByteString
 
     /** Reads all remaining bytes as a [ByteString]. */
-    suspend fun readByteString(): ByteString
+    public suspend fun readByteString(): ByteString
 
     /** Reads exactly [byteCount] bytes as a [ByteArray]. */
-    suspend fun readByteArray(byteCount: Int): ByteArray
+    public suspend fun readByteArray(byteCount: Int): ByteArray
 
     /** Reads all remaining bytes as a [ByteArray]. */
-    suspend fun readByteArray(): ByteArray
+    public suspend fun readByteArray(): ByteArray
 }
 
 /** Reads an unsigned 8-bit value. */
-suspend inline fun AsyncSource.readUByte(): UByte = readByte().toUByte()
+public suspend inline fun AsyncSource.readUByte(): UByte = readByte().toUByte()
 
 /** Reads an unsigned 16-bit value. */
-suspend inline fun AsyncSource.readUShort(): UShort = readShort().toUShort()
+public suspend inline fun AsyncSource.readUShort(): UShort = readShort().toUShort()
 
 /** Reads an unsigned 32-bit value. */
-suspend inline fun AsyncSource.readUInt(): UInt = readInt().toUInt()
+public suspend inline fun AsyncSource.readUInt(): UInt = readInt().toUInt()
 
 /** Reads an unsigned 64-bit value. */
-suspend inline fun AsyncSource.readULong(): ULong = readLong().toULong()
+public suspend inline fun AsyncSource.readULong(): ULong = readLong().toULong()
 
 /** Reads a 32-bit IEEE-754 floating-point value. */
-suspend inline fun AsyncSource.readFloat(): Float = Float.fromBits(readInt())
+public suspend inline fun AsyncSource.readFloat(): Float = Float.fromBits(readInt())
 
 /** Reads a 64-bit IEEE-754 floating-point value. */
-suspend inline fun AsyncSource.readDouble(): Double = Double.fromBits(readLong())
+public suspend inline fun AsyncSource.readDouble(): Double = Double.fromBits(readLong())
 
 /** Reads an unsigned 16-bit value. */
-suspend inline fun AsyncSource.readUShortLe(): UShort = readShortLe().toUShort()
+public suspend inline fun AsyncSource.readUShortLe(): UShort = readShortLe().toUShort()
 
 /** Reads an unsigned 32-bit value. */
-suspend inline fun AsyncSource.readUIntLe(): UInt = readIntLe().toUInt()
+public suspend inline fun AsyncSource.readUIntLe(): UInt = readIntLe().toUInt()
 
 /** Reads an unsigned 64-bit value. */
-suspend inline fun AsyncSource.readULongLe(): ULong = readLongLe().toULong()
+public suspend inline fun AsyncSource.readULongLe(): ULong = readLongLe().toULong()
 
 /** Reads a 32-bit IEEE-754 floating-point value. */
-suspend inline fun AsyncSource.readFloatLe(): Float = Float.fromBits(readIntLe())
+public suspend inline fun AsyncSource.readFloatLe(): Float = Float.fromBits(readIntLe())
 
 /** Reads a 64-bit IEEE-754 floating-point value. */
-suspend inline fun AsyncSource.readDoubleLe(): Double = Double.fromBits(readLongLe())
+public suspend inline fun AsyncSource.readDoubleLe(): Double = Double.fromBits(readLongLe())
 
 /** Reads all remaining bytes as UTF-8 text. */
-suspend inline fun AsyncSource.readString(): String = readByteArray().decodeToString()
+public suspend inline fun AsyncSource.readString(): String = readByteArray().decodeToString()
 
 /** Reads a length-prefixed UTF-8 string (size first, then bytes). */
-suspend inline fun AsyncSource.readPrefixedString(): String = readByteArray(readInt()).decodeToString()
+public suspend inline fun AsyncSource.readPrefixedString(): String = readByteArray(readInt()).decodeToString()
 
 /** Reads a length-prefixed UTF-8 string (size as little endian first, then bytes). */
-suspend inline fun AsyncSource.readPrefixedStringLe(): String = readByteArray(readIntLe()).decodeToString()
+public suspend inline fun AsyncSource.readPrefixedStringLe(): String = readByteArray(readIntLe()).decodeToString()
 
 /** Reads a list encoded as size followed by elements decoded with [reader]. */
-suspend inline fun <T> AsyncSource.readList(reader: AsyncSource.() -> T): List<T> {
+public suspend inline fun <T> AsyncSource.readList(reader: AsyncSource.() -> T): List<T> {
     val size = readInt()
     return if (size == 0) emptyList()
     else (0..<size).map { reader() }
 }
 
 /** Reads a list encoded as size as little endian followed by elements decoded with [reader]. */
-suspend inline fun <T> AsyncSource.readListLe(reader: AsyncSource.() -> T): List<T> {
+public suspend inline fun <T> AsyncSource.readListLe(reader: AsyncSource.() -> T): List<T> {
     val size = readIntLe()
     return if (size == 0) emptyList()
     else (0..<size).map { reader() }
 }
 
 /** Reads a map encoded as size followed by key/value pairs decoded by [keyReader] and [valueReader]. */
-suspend inline fun <K, V> AsyncSource.readMap(
+public suspend inline fun <K, V> AsyncSource.readMap(
     keyReader: AsyncSource.() -> K, valueReader: AsyncSource.() -> V
 ): Map<K, V> {
     val size = readInt()
@@ -135,7 +135,7 @@ suspend inline fun <K, V> AsyncSource.readMap(
 }
 
 /** Reads a map encoded as size as little endian followed by key/value pairs decoded by [keyReader] and [valueReader]. */
-suspend inline fun <K, V> AsyncSource.readMapLe(
+public suspend inline fun <K, V> AsyncSource.readMapLe(
     keyReader: AsyncSource.() -> K, valueReader: AsyncSource.() -> V
 ): Map<K, V> {
     val size = readIntLe()

@@ -31,7 +31,7 @@ import java.nio.channels.ReadableByteChannel
  *
  * @return the [InputStream]
  */
-fun AsyncRawSource.asInputStream(): InputStream = asBlocking().buffered().asInputStream()
+public fun AsyncRawSource.asInputStream(): InputStream = asBlocking().buffered().asInputStream()
 
 /**
  * Returns a [ReadableByteChannel] that reads from this [AsyncRawSource] by blocking the current thread.
@@ -40,4 +40,4 @@ fun AsyncRawSource.asInputStream(): InputStream = asBlocking().buffered().asInpu
  *
  * @return the [ReadableByteChannel]
  */
-fun AsyncRawSource.asByteChannel(): ReadableByteChannel = asBlocking().buffered().asByteChannel()
+public fun AsyncRawSource.asByteChannel(): ReadableByteChannel = asBlocking().buffered().asByteChannel()

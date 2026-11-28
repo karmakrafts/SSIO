@@ -24,13 +24,13 @@ import kotlinx.io.Buffer
  * Implementations examine the current buffered [Buffer] and may request more data via
  * `fetchMore`. Returning true signals the awaiting condition is satisfied.
  */
-fun interface AwaitPredicate {
-    companion object {
+public fun interface AwaitPredicate {
+    public companion object {
         /** Predicate that evaluates to true only when the source is fully exhausted. */
-        fun exhausted(): AwaitPredicate = { buffer, fetchMore -> buffer.exhausted() && !fetchMore() }
+        public fun exhausted(): AwaitPredicate = { buffer, fetchMore -> buffer.exhausted() && !fetchMore() }
 
         /** Predicate that evaluates to true when at least [bytes] are available in the buffer. */
-        fun available(bytes: Long): AwaitPredicate = { buffer, _ -> buffer.size >= bytes }
+        public fun available(bytes: Long): AwaitPredicate = { buffer, _ -> buffer.size >= bytes }
     }
 
     /**
@@ -42,5 +42,5 @@ fun interface AwaitPredicate {
      *  Returns true if more data was fetched, false otherwise.
      * @return True if the wait condition was met, false otherwise.
      */
-    suspend operator fun invoke(buffer: Buffer, fetchMore: suspend () -> Boolean): Boolean
+    public suspend operator fun invoke(buffer: Buffer, fetchMore: suspend () -> Boolean): Boolean
 }

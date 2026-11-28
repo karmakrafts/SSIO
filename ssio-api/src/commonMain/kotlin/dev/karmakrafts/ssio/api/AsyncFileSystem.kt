@@ -21,20 +21,20 @@ package dev.karmakrafts.ssio.api
  *
  * Extends [AsyncReadOnlyFileSystem] with mutating operations and write access.
  */
-interface AsyncFileSystem : AsyncReadOnlyFileSystem {
+public interface AsyncFileSystem : AsyncReadOnlyFileSystem {
     /**
      * Returns the process working directory.
      *
      * @return The process working directory.
      */
-    suspend fun getWorkingDirectory(): Path
+    public suspend fun getWorkingDirectory(): Path
 
     /**
      * Returns a directory suitable for temporary files.
      *
      * @return A directory suitable for temporary files.
      */
-    suspend fun getTempDirectory(): Path
+    public suspend fun getTempDirectory(): Path
 
     /**
      * Moves a file or directory from [oldPath] to [newPath].
@@ -42,7 +42,7 @@ interface AsyncFileSystem : AsyncReadOnlyFileSystem {
      * @param oldPath The path of the file or directory to move.
      * @param newPath The path where the file or directory should be moved to.
      */
-    suspend fun move(oldPath: Path, newPath: Path)
+    public suspend fun move(oldPath: Path, newPath: Path)
 
     /**
      * Deletes a file or directory at [path].
@@ -52,7 +52,7 @@ interface AsyncFileSystem : AsyncReadOnlyFileSystem {
      * @param path The path of the file or directory to delete.
      * @param mustExist If true, fails if the file or directory does not exist.
      */
-    suspend fun delete(path: Path, mustExist: Boolean = true)
+    public suspend fun delete(path: Path, mustExist: Boolean = true)
 
     /**
      * Creates all directories along [path].
@@ -62,7 +62,7 @@ interface AsyncFileSystem : AsyncReadOnlyFileSystem {
      * @param path The path of the directories to create.
      * @param mustCreate If true, fails if the directories already exist.
      */
-    suspend fun createDirectories(path: Path, mustCreate: Boolean = false)
+    public suspend fun createDirectories(path: Path, mustCreate: Boolean = false)
 
     /**
      * Opens a raw sink for writing to [path].
@@ -73,5 +73,5 @@ interface AsyncFileSystem : AsyncReadOnlyFileSystem {
      * @param append If true, appends to the existing file.
      * @return An [AsyncRawSink] for writing to the file at [path].
      */
-    suspend fun sink(path: Path, append: Boolean = false): AsyncRawSink
+    public suspend fun sink(path: Path, append: Boolean = false): AsyncRawSink
 }

@@ -25,4 +25,4 @@ import java.io.OutputStream
  * @param chunkSize the size of the chunks to write in each step, in kibibytes. Defaults to 64.
  * @return the [AsyncRawSink]
  */
-fun OutputStream.asAsyncSink(chunkSize: Int = 64): AsyncRawSink = asSink().asAsync(chunkSize)
+public fun OutputStream.asAsyncSink(chunkSize: Int = 64): AsyncRawSink = asSink().asAsync(chunkSize)

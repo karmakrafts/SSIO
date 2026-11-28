@@ -25,4 +25,4 @@ import java.io.InputStream
  * @param chunkSize the size of the chunks to read in each step, in kibibytes. Defaults to 64.
  * @return the [AsyncRawSource]
  */
-fun InputStream.asAsyncSource(chunkSize: Int = 64): AsyncRawSource = asSource().asAsync(chunkSize)
+public fun InputStream.asAsyncSource(chunkSize: Int = 64): AsyncRawSource = asSource().asAsync(chunkSize)

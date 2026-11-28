@@ -18,21 +18,22 @@
 
 package dev.karmakrafts.ssio.api
 
+import dev.karmakrafts.kplatform.OsFamily
+import dev.karmakrafts.kplatform.Platform
 import kotlin.jvm.JvmName
 
-@OptIn(InternalSsioApi::class)
-actual object Paths {
-    actual val separator: String = when {
-        platform.isWindows -> "\\"
+public actual object Paths {
+    public actual val separator: String = when {
+        Platform.os.family == OsFamily.WINDOWS -> "\\"
         else -> "/"
     }
 
-    actual val driveSeparator: String? = when {
-        platform.isWindows -> ":"
+    public actual val driveSeparator: String? = when {
+        Platform.os.family == OsFamily.WINDOWS -> ":"
         else -> null
     }
 
-    actual val currentDirectoryDelimiter: String = "."
-    actual val parentDirectoryDelimiter: String = ".."
-    actual val extensionDelimiter: String = "."
+    public actual val currentDirectoryDelimiter: String = "."
+    public actual val parentDirectoryDelimiter: String = ".."
+    public actual val extensionDelimiter: String = "."
 }

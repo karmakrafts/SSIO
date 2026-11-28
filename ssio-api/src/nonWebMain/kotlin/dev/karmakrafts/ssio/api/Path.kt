@@ -21,5 +21,5 @@ package dev.karmakrafts.ssio.api
 import kotlin.jvm.JvmName
 import kotlinx.io.files.Path as KxioPath
 
-actual fun Path.toKxio(): KxioPath = KxioPath(toString())
-actual fun KxioPath.toSsio(): Path = Path(toString())
+public actual fun Path.toKxio(): KxioPath = KxioPath(toString())
+public actual fun KxioPath.toSsio(): Path = Path(toString())
