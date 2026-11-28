@@ -14,29 +14,30 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
-
 import dev.karmakrafts.conventions.GitLabPackage
 import dev.karmakrafts.conventions.asAAR
 import dev.karmakrafts.conventions.configureJava
 import dev.karmakrafts.conventions.dokka.configureDokka
+import dev.karmakrafts.conventions.dokka.withJava
+import dev.karmakrafts.conventions.dokka.withKotlin
+import dev.karmakrafts.conventions.dokka.withKotlinxCoroutines
+import dev.karmakrafts.conventions.dokka.withKotlinxIo
 import dev.karmakrafts.conventions.gitlab
 import dev.karmakrafts.conventions.kotlin.defaultCompilerOptions
 import dev.karmakrafts.conventions.kotlin.withAndroidLibrary
-import dev.karmakrafts.conventions.kotlin.withAndroidNative
 import dev.karmakrafts.conventions.kotlin.withBrowser
-import dev.karmakrafts.conventions.kotlin.withCInterop
-import dev.karmakrafts.conventions.kotlin.withIos
+import dev.karmakrafts.conventions.kotlin.withDefaultDeviceTests
+import dev.karmakrafts.conventions.kotlin.withDefaultHostTests
 import dev.karmakrafts.conventions.kotlin.withJvm
-import dev.karmakrafts.conventions.kotlin.withLinux
-import dev.karmakrafts.conventions.kotlin.withMacos
-import dev.karmakrafts.conventions.kotlin.withMingw
+import dev.karmakrafts.conventions.kotlin.withLinuxArm64StandaloneTests
+import dev.karmakrafts.conventions.kotlin.withNative
 import dev.karmakrafts.conventions.kotlin.withNodeJs
-import dev.karmakrafts.conventions.kotlin.withTvos
-import dev.karmakrafts.conventions.kotlin.withWatchos
+import dev.karmakrafts.conventions.kotlin.withWasmWasi
+import dev.karmakrafts.conventions.kotlin.withWasmtime
 import dev.karmakrafts.conventions.kotlin.withWeb
 import dev.karmakrafts.conventions.setProjectInfo
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -60,23 +61,32 @@ configureDokka {
 }
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+    explicitApi()
     defaultCompilerOptions()
     withSourcesJar()
-    withJvm()
-    withAndroidLibrary("$group.core", minSdk = libs.versions.androidMinSdk)
-    withLinux {
-        withCInterop("liburing", liburingPackage)
+    withAndroidLibrary("$group.core") {
+        withDefaultHostTests()
+        withDefaultDeviceTests()
     }
-    withAndroidNative()
-    withMingw()
-    withMacos()
-    withIos()
-    withTvos()
-    withWatchos()
+    withNative()
+    withLinuxArm64StandaloneTests()
+    withJvm()
     withWeb {
+        compilerOptions {
+            target = "es2020"
+        }
+        useEsModules()
         withBrowser()
         withNodeJs()
     }
+    withWasmWasi {
+        @OptIn(ExperimentalWasmDsl::class) //
+        withWasmtime()
+    }
+    @OptIn(ExperimentalKotlinGradlePluginApi::class) //
     applyDefaultHierarchyTemplate {
         common {
             group("jvmAndAndroid") {

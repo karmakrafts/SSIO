@@ -14,19 +14,27 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
-
 import dev.karmakrafts.conventions.configureJava
 import dev.karmakrafts.conventions.dokka.configureDokka
+import dev.karmakrafts.conventions.dokka.withJava
+import dev.karmakrafts.conventions.dokka.withKotlin
+import dev.karmakrafts.conventions.dokka.withKotlinxCoroutines
+import dev.karmakrafts.conventions.dokka.withKotlinxIo
 import dev.karmakrafts.conventions.kotlin.defaultCompilerOptions
 import dev.karmakrafts.conventions.kotlin.withAndroidLibrary
 import dev.karmakrafts.conventions.kotlin.withBrowser
+import dev.karmakrafts.conventions.kotlin.withDefaultDeviceTests
+import dev.karmakrafts.conventions.kotlin.withDefaultHostTests
 import dev.karmakrafts.conventions.kotlin.withJvm
+import dev.karmakrafts.conventions.kotlin.withLinuxArm64StandaloneTests
 import dev.karmakrafts.conventions.kotlin.withNative
 import dev.karmakrafts.conventions.kotlin.withNodeJs
+import dev.karmakrafts.conventions.kotlin.withWasmWasi
+import dev.karmakrafts.conventions.kotlin.withWasmtime
 import dev.karmakrafts.conventions.kotlin.withWeb
 import dev.karmakrafts.conventions.setProjectInfo
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -46,15 +54,32 @@ configureDokka {
 }
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+    explicitApi()
     defaultCompilerOptions()
     withSourcesJar()
-    withJvm()
-    withAndroidLibrary("$group.api", minSdk = libs.versions.androidMinSdk)
+    withAndroidLibrary("$group.api") {
+        withDefaultHostTests()
+        withDefaultDeviceTests()
+    }
     withNative()
+    withLinuxArm64StandaloneTests()
+    withJvm()
     withWeb {
+        compilerOptions {
+            target = "es2020"
+        }
+        useEsModules()
         withBrowser()
         withNodeJs()
     }
+    withWasmWasi {
+        @OptIn(ExperimentalWasmDsl::class) //
+        withWasmtime()
+    }
+    @OptIn(ExperimentalKotlinGradlePluginApi::class) //
     applyDefaultHierarchyTemplate {
         common {
             group("jvmAndAndroid") {
@@ -86,17 +111,13 @@ kotlin {
                 api(libs.kotlinx.io.bytestring)
                 api(libs.kotlinx.io.core)
                 api(libs.kotlinx.coroutines.core)
+                implementation(libs.kplatform.core)
             }
         }
         commonTest {
             dependencies {
                 implementation(libs.kotlin.test)
                 implementation(libs.kotlinx.coroutines.test)
-            }
-        }
-        named("jvmAndAndroidMain") {
-            dependencies {
-                implementation(libs.oshi.core)
             }
         }
     }
