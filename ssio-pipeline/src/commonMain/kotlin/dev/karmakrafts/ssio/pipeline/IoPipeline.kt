@@ -23,10 +23,45 @@ import kotlinx.coroutines.withContext
 import kotlinx.io.Buffer
 import kotlin.math.min
 
+/**
+ * An asynchronous byte source with an ordered chain of buffer transformations.
+ *
+ * Register stages with [transform] and read the pipeline through [AsyncRawSource.readAtMostTo].
+ * Stages run on individual chunks as they are read, rather than on the entire source at once.
+ * Pipeline configuration and reads must not be performed concurrently.
+ *
+ * Pipelines created by [asPipeline] own their source: closing a pipeline also closes that source.
+ */
 @ExperimentalSsioApi
-interface IoPipeline : AsyncRawSource {
-    fun transform(transform: IoTransform): IoPipeline
-    suspend fun <R> mapAndClose(transform: Data2ObjectTransform<R>): R
+public interface IoPipeline : AsyncRawSource {
+    /**
+     * Appends [transform] to this pipeline's transformation chain.
+     *
+     * Stages run in registration order during subsequent reads. Each stage receives the preceding
+     * stage's output, or the source chunk for the first stage, and an empty output buffer.
+     * Registering a stage does not read or transform any data immediately.
+     *
+     * @param transform the operation that consumes input bytes and writes output bytes
+     * @return this pipeline, with the additional stage registered
+     */
+    public fun transform(transform: IoTransform): IoPipeline
+
+    /**
+     * Maps the current output buffer to a value and then closes this pipeline.
+     *
+     * This operation does not read the source or execute the transformation chain. It passes the
+     * current output buffer directly to [transform]; it does not collect previously read chunks.
+     * The buffer's contents reflect the current pipeline state, not the complete transformed source.
+     *
+     * Closing is attempted in a non-cancellable context even if [transform] throws or the calling
+     * coroutine is cancelled. Exceptions from mapping or closing propagate to the caller; a closing
+     * exception takes precedence if both operations fail.
+     *
+     * @param R the type of the mapped value
+     * @param transform the operation that converts the current output buffer to a value
+     * @return the value produced by [transform], if closing succeeds
+     */
+    public suspend fun <R> mapAndClose(transform: Data2ObjectTransform<R>): R
 }
 
 @ExperimentalSsioApi
@@ -97,5 +132,15 @@ private data class IoPipelineImpl(
     }
 }
 
+/**
+ * Wraps this source in a new [IoPipeline] with no transformation stages registered.
+ *
+ * Creating the pipeline does not read this source. The pipeline uses this source directly,
+ * without copying it, and delegates both normal and abrupt closing to it. Do not read from or
+ * close the source independently while using the pipeline.
+ *
+ * @receiver the source that supplies the pipeline's input bytes
+ * @return a new pipeline backed by this source
+ */
 @ExperimentalSsioApi
-fun AsyncRawSource.asPipeline(): IoPipeline = IoPipelineImpl(this)
+public fun AsyncRawSource.asPipeline(): IoPipeline = IoPipelineImpl(this)

@@ -19,8 +19,29 @@ package dev.karmakrafts.ssio.pipeline
 import dev.karmakrafts.ssio.api.ExperimentalSsioApi
 import kotlinx.io.Buffer
 
+/**
+ * A synchronous transformation from an input [Buffer] to an output [Buffer].
+ *
+ * When invoked by an [IoPipeline], `input` contains the bytes for this stage and `output` is empty.
+ * Consume bytes from `input` and write the transformed bytes to `output`; only the output is passed
+ * to the next stage. Buffers belong to the pipeline and are reused, so do not retain references to
+ * them after the invocation returns.
+ *
+ * A transform runs once per input chunk and cannot suspend. Exceptions propagate to the caller
+ * reading the pipeline.
+ */
 @ExperimentalSsioApi
-typealias IoTransform = (input: Buffer, output: Buffer) -> Unit
+public typealias IoTransform = (input: Buffer, output: Buffer) -> Unit
 
+/**
+ * A synchronous mapping from a data [Buffer] to a value of type [T].
+ *
+ * The mapping may consume bytes from `data`. When used with [IoPipeline.mapAndClose], the buffer
+ * belongs to the pipeline and must not be retained or returned as the mapped value, since closing
+ * the pipeline clears its buffers. The mapping itself does not read the pipeline's source and
+ * cannot suspend.
+ *
+ * @param T the type of the mapped value
+ */
 @ExperimentalSsioApi
-typealias Data2ObjectTransform<T> = (data: Buffer) -> T
+public typealias Data2ObjectTransform<T> = (data: Buffer) -> T
