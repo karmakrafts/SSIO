@@ -31,5 +31,5 @@ actual abstract class AsyncBenchmark<T> {
     fun invoke(blackHole: Blackhole): Promise<Nothing?> = GlobalScope.promise {
         blackHole.consume(run(blackHole))
         null
-    }.unsafeCast()
+    }.unsafeCast<Promise<Nothing?>>() // Don't remove the explicit type arg, otherwise it can't be inferred
 }

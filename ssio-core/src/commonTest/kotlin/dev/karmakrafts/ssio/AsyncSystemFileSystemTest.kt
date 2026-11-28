@@ -28,7 +28,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class AsyncSystemFileSystemTest {
+class AsyncSystemFileSystemTest : FileSystemTestContext() {
     companion object {
         private val testData: String = """
             Lorem ipsum dolor sit amet, consetetur sadipscing elitr, 

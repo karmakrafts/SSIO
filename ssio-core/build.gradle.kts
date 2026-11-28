@@ -144,6 +144,16 @@ kotlin {
                 implementation(libs.jna.asAAR())
             }
         }
+        named("androidHostTest") {
+            dependencies {
+                implementation(libs.robolectric)
+            }
+        }
+        named("androidDeviceTest") {
+            dependencies {
+                implementation(libs.androidx.test.core)
+            }
+        }
         linuxMain {
             dependencies {
                 implementation(libs.filament.core)

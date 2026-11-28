@@ -14,17 +14,12 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalWasmJsInterop::class)
-
 package dev.karmakrafts.ssio.api
 
 private const val BROWSER_SEPARATOR: String = "/"
 
-// We do this because we cannot suspend for retrieving the separator
-private fun getNodePathSeparator(): String = js("""require('path').sep""")
-
 private fun getPathSeparator(): String {
-    return if (isNode) getNodePathSeparator()
+    return if (isNode && getNodePlatform() == "win32") "\\"
     else BROWSER_SEPARATOR
 }
 
