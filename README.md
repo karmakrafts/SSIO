@@ -1,11 +1,6 @@
 # 🔀 SSIO
 
 [![](https://git.karmakrafts.dev/kk/ssio/badges/master/pipeline.svg)](https://git.karmakrafts.dev/kk/ssio/-/pipelines)
-[![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.maven.apache.org%2Fmaven2%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml
-)](https://git.karmakrafts.dev/kk/ssio/-/packages)
-[![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml
-)](https://git.karmakrafts.dev/kk/ssio/-/packages)
-[![](https://img.shields.io/badge/2.4.0-blue?logo=kotlin&label=kotlin)](https://kotlinlang.org/)
 [![](https://img.shields.io/badge/documentation-black?logo=kotlin)](https://docs.karmakrafts.dev/ssio-core)
 
 ![](https://img.shields.io/badge/-JVM-blue?logo=kotlin&labelColor=black)
@@ -13,6 +8,11 @@
 ![](https://img.shields.io/badge/-Native-lightgray?logo=kotlin&labelColor=black)
 ![](https://img.shields.io/badge/-JS-yellow?logo=kotlin&labelColor=black)
 ![](https://img.shields.io/badge/-WASM/JS-orange?logo=kotlin&labelColor=black)
+
+| Release | Kotlin |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+| [![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.maven.apache.org%2Fmaven2%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml)](https://git.karmakrafts.dev/kk/ssio/-/packages) | [![](https://img.shields.io/badge/2.4.0-blue?logo=kotlin&label=kotlin)](https://kotlinlang.org/) |
+| [![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml)](https://git.karmakrafts.dev/kk/ssio/-/packages) | [![](https://img.shields.io/badge/2.5.0--RC2-blue?logo=kotlin&label=kotlin)](https://kotlinlang.org/) |
 
 **S**treaming **S**uspend **I**nput **O**utput library for Kotlin Multiplatform.  
 This is an async IO extension for [kotlinx.io](https://github.com/Kotlin/kotlinx-io) based on [the async API proposal](https://github.com/Kotlin/kotlinx-io/issues/163).
