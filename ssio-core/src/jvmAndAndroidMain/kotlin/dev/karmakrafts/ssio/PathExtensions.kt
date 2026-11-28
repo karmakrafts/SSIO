@@ -22,8 +22,8 @@ import kotlin.io.path.absolutePathString
 import java.nio.file.Path as NioPath
 import java.nio.file.Paths as NioPaths
 
-fun Path.toFile(): File = File(toString())
-fun File.toSsioPath(): Path = Path(absolutePath)
+public fun Path.toFile(): File = File(toString())
+public fun File.toSsioPath(): Path = Path(absolutePath)
 
-fun Path.toNioPath(): NioPath = NioPaths.get(toString())
-fun NioPath.toSsioPath(): Path = Path(absolutePathString())
+public fun Path.toNioPath(): NioPath = NioPaths.get(toString())
+public fun NioPath.toSsioPath(): Path = Path(absolutePathString())

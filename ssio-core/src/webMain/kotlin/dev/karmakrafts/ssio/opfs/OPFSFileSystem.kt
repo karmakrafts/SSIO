@@ -46,13 +46,10 @@ import web.storage.getDirectory
 import web.streams.ReadableStreamBYOBReader
 import web.streams.ReadableStreamReaderMode
 import web.streams.byob
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.unsafeCast
 
 /**
  * Async filesystem for JS/WASM using OPFS APIs.
  */
-@OptIn(ExperimentalWasmJsInterop::class)
 internal object OPFSFileSystem : AbstractAsyncFileSystem() {
     private val workingDirectory: Path = Path("/")
     private val tempDirectory: Path = Path("/tmp")

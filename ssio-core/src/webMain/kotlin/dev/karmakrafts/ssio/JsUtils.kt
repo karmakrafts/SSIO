@@ -20,8 +20,6 @@ package dev.karmakrafts.ssio
 
 import js.buffer.ArrayBuffer
 import js.typedarrays.Int8Array
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.js
 
 private fun checkIsNode(): Boolean = js("""typeof process !== 'undefined' && process.release.name === 'node'""")
 private fun checkHasByobReader(): Boolean = js("""typeof ReadableStreamBYOBReader !== 'undefined'""")

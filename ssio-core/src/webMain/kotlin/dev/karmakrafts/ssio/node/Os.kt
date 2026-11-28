@@ -19,8 +19,6 @@
 package dev.karmakrafts.ssio.node
 
 import js.import.import
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.JsAny
 
 private external interface OsApi : JsAny {
     fun tmpdir(): String

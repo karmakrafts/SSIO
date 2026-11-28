@@ -26,7 +26,7 @@ import liburing.io_uring_queue_init
 import platform.posix.getenv
 
 @OptIn(ExperimentalForeignApi::class)
-val isUringAvailable: Boolean by lazy {
+internal val isUringAvailable: Boolean by lazy {
     // Allow force-disabling liburing support on Linux using environment
     if (getenv("SSIO_DISABLE_URING") != null) return@lazy false
     // In order to determine if io_uring is supported, we probe by initializing a ring

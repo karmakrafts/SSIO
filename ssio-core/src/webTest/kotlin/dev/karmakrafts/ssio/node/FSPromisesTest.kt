@@ -21,8 +21,6 @@ import js.buffer.ArrayBuffer
 import js.buffer.toByteArray
 import js.promise.await
 import kotlinx.coroutines.test.runTest
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.toJsString
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

@@ -34,4 +34,4 @@ private object AsyncFileSystemImpl : AbstractAsyncFileSystem() {
     override suspend fun source(path: Path): AsyncRawSource = NIOFileSource(path.toNioPath().normalize().absolute())
 }
 
-actual val AsyncSystemFileSystem: AsyncFileSystem = AsyncFileSystemImpl
+public actual val AsyncSystemFileSystem: AsyncFileSystem = AsyncFileSystemImpl

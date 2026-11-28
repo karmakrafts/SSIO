@@ -20,4 +20,4 @@ import dev.karmakrafts.ssio.api.AsyncFileSystem
 import dev.karmakrafts.ssio.node.NodeFileSystem
 import dev.karmakrafts.ssio.opfs.OPFSFileSystem
 
-actual val AsyncSystemFileSystem: AsyncFileSystem = if (isNode) NodeFileSystem else OPFSFileSystem
+public actual val AsyncSystemFileSystem: AsyncFileSystem = if (isNode) NodeFileSystem else OPFSFileSystem

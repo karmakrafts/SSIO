@@ -25,17 +25,6 @@ import js.promise.Promise
 import js.promise.await
 import js.promise.catch
 import js.string.JsStrings.toKotlinString
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.JsAny
-import kotlin.js.JsArray
-import kotlin.js.JsString
-import kotlin.js.definedExternally
-import kotlin.js.toArray
-import kotlin.js.toBoolean
-import kotlin.js.toJsArray
-import kotlin.js.toJsBoolean
-import kotlin.js.toJsString
-import kotlin.js.unsafeCast
 
 internal external interface ReadResult<B : JsAny> : JsAny {
     val bytesRead: Int

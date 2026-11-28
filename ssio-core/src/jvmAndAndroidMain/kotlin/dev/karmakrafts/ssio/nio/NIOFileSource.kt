@@ -53,7 +53,7 @@ internal class NIOFileSource(
             nioBuffer.get(buffer, 0, bytesRead)
             sink.write(buffer, 0, bytesRead)
             readTotal += bytesRead
-            offset.fetchAndAdd(bytesRead.toLong())
+            val _ = offset.fetchAndAdd(bytesRead.toLong())
         }
         return readTotal
     }

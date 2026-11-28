@@ -23,7 +23,7 @@ import kotlin.concurrent.atomics.AtomicReference
 /**
  * Android-specific file system configuration.
  */
-object AndroidFileSystem {
+public object AndroidFileSystem {
     @PublishedApi
     internal val isInitialized: AtomicBoolean = AtomicBoolean(false)
 
@@ -35,7 +35,7 @@ object AndroidFileSystem {
      *
      * @throws IllegalStateException if the file system is not initialized.
      */
-    inline val context: Context
+    public inline val context: Context
         get() {
             check(isInitialized.load()) { "AndroidFileSystem is not initialized" }
             return _context.load()!!()
@@ -47,7 +47,7 @@ object AndroidFileSystem {
      * @param contextGetter A function that returns the Android context.
      * @throws IllegalStateException if the file system is already initialized.
      */
-    fun init(contextGetter: () -> Context) {
+    public fun init(contextGetter: () -> Context) {
         check(isInitialized.compareAndSet(expectedValue = false, newValue = true)) {
             "AndroidFileSystem is already initialized"
         }

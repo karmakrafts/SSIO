@@ -19,4 +19,4 @@ package dev.karmakrafts.ssio
 import dev.karmakrafts.ssio.api.AsyncFileSystem
 
 /** The platform-provided filesystem implementation. */
-expect val AsyncSystemFileSystem: AsyncFileSystem
+public expect val AsyncSystemFileSystem: AsyncFileSystem

@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalWasmJsInterop::class)
-
 package dev.karmakrafts.ssio.opfs
 
 import dev.karmakrafts.ssio.api.AsyncRawSource
@@ -24,7 +22,6 @@ import js.typedarrays.toInt8Array
 import kotlinx.io.Buffer
 import web.blob.bytes
 import web.file.File
-import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.math.min
 
 internal class OPFSFileSource( // @formatter:off

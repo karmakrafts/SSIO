@@ -31,4 +31,4 @@ private object AsyncFileSystemImpl : AbstractAsyncFileSystem() {
     override suspend fun source(path: Path): AsyncRawSource = createFileSource(path)
 }
 
-actual val AsyncSystemFileSystem: AsyncFileSystem = AsyncFileSystemImpl
+public actual val AsyncSystemFileSystem: AsyncFileSystem = AsyncFileSystemImpl

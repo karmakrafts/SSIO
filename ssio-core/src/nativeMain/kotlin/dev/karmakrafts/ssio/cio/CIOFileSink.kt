@@ -19,14 +19,13 @@ package dev.karmakrafts.ssio.cio
 import dev.karmakrafts.ssio.api.AsyncRawSink
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.Pinned
-import kotlinx.cinterop.UnsafeNumber
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.pin
 import kotlinx.io.Buffer
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.math.min
 
-@OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
+@OptIn(ExperimentalForeignApi::class)
 internal class CIOFileSink(
     private val file: NativeFile
 ) : AsyncRawSink {

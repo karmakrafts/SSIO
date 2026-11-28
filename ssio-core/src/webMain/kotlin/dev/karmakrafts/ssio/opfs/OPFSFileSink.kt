@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalWasmJsInterop::class)
-
 package dev.karmakrafts.ssio.opfs
 
 import dev.karmakrafts.ssio.api.AsyncRawSink
@@ -25,7 +23,6 @@ import kotlinx.io.Buffer
 import web.fs.FileSystemWritableFileStream
 import web.fs.write
 import web.streams.close
-import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.math.min
 
 internal class OPFSFileSink( // @formatter:off
@@ -56,6 +53,7 @@ internal class OPFSFileSink( // @formatter:off
         // Flush is a NOOP for OPFS sinks
     }
 
+    @OptIn(ExperimentalWasmJsInterop::class)
     override suspend fun close() {
         check(!isClosed) { "OpfsFileSink is already closed" }
         stream.close()
