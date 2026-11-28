@@ -20,19 +20,18 @@ import dev.karmakrafts.ssio.api.AsyncFileSystem
 import dev.karmakrafts.ssio.api.AsyncRawSink
 import dev.karmakrafts.ssio.api.AsyncRawSource
 import dev.karmakrafts.ssio.api.Path
-import dev.karmakrafts.ssio.api.Paths
 import kotlinx.io.files.FileMetadata
 
 /**
  * A noop file system that provides no functionality and only returns
  * [NoopFileSource] and [NoopFileSink] for file IO.
  */
-object AsyncNoopFileSystem : AsyncFileSystem {
+public object AsyncNoopFileSystem : AsyncFileSystem {
     override suspend fun getWorkingDirectory(): Path = Path("")
     override suspend fun getTempDirectory(): Path = Path("")
-    override suspend fun move(oldPath: Path, newPath: Path) = Unit
-    override suspend fun delete(path: Path, mustExist: Boolean) = Unit
-    override suspend fun createDirectories(path: Path, mustCreate: Boolean) = Unit
+    override suspend fun move(oldPath: Path, newPath: Path): Unit = Unit
+    override suspend fun delete(path: Path, mustExist: Boolean): Unit = Unit
+    override suspend fun createDirectories(path: Path, mustCreate: Boolean): Unit = Unit
     override suspend fun sink(path: Path, append: Boolean): AsyncRawSink = NoopFileSink
     override suspend fun source(path: Path): AsyncRawSource = NoopFileSource
     override suspend fun exists(path: Path): Boolean = false
