@@ -106,68 +106,293 @@ security:
 
 # ------------------------------ Tests
 
-test:nodejs:
+test:android:arm64:
   stage: test
   interruptible: true
   rules:
     - *if-merge-request
     - *if-main
   script:
-    - ./gradlew jsNodeTest wasmJsNodeTest
-  tags:
-    - linux
-    - shell
-    - amd64
-
-test:browser:
-  stage: test
-  interruptible: true
-  rules:
-    - *if-merge-request
-    - *if-main
-  script:
-    - ./gradlew jsBrowserTest wasmJsBrowserTest
-  tags:
-    - linux
-    - shell
-    - amd64
-
-test:linux:
-  stage: test
-  interruptible: true
-  rules:
-    - *if-merge-request
-    - *if-main
-  script:
-    - gradle linuxX64Test jvmTest
-  tags:
-    - linux
-    - docker
-    - amd64
-
-test:macos:
-  stage: test
-  interruptible: true
-  rules:
-    - *if-merge-request
-    - *if-main
-  script:
-    - ./gradlew macosArm64Test jvmTest
+    - ./gradlew clean pixel6Api36AndroidDeviceTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
+        - ssio-core/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
+        - ssio-noop/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
+        - ssio-pipeline/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
+        - ssio-vfs/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
   tags:
     - macos
     - arm64
 
-test:windows:
+test:linux:amd64:
   stage: test
   interruptible: true
   rules:
     - *if-merge-request
     - *if-main
   script:
-    - ./gradlew mingwX64Test jvmTest
+    - ./gradlew clean linuxX64Test linuxArm64TestBinaries jvmTest --stacktrace
+  artifacts:
+    name: "ssio-tests-$CI_COMMIT_REF_SLUG"
+    when: always
+    paths:
+      - ssio-api/build/bin/linuxArm64/debugTest/test.kexe
+      - ssio-core/build/bin/linuxArm64/debugTest/test.kexe
+      - ssio-noop/build/bin/linuxArm64/debugTest/test.kexe
+      - ssio-pipeline/build/bin/linuxArm64/debugTest/test.kexe
+      - ssio-vfs/build/bin/linuxArm64/debugTest/test.kexe
+    expire_in: 1 days
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - linux
+    - shell
+    - amd64
+
+test:linux:arm64:
+  stage: test
+  interruptible: true
+  needs:
+    - test:linux:amd64
+  dependencies:
+    - test:linux:amd64
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - chmod +x ssio-api/build/bin/linuxArm64/debugTest/test.kexe
+    - chmod +x ssio-core/build/bin/linuxArm64/debugTest/test.kexe
+    - chmod +x ssio-noop/build/bin/linuxArm64/debugTest/test.kexe
+    - chmod +x ssio-pipeline/build/bin/linuxArm64/debugTest/test.kexe
+    - chmod +x ssio-vfs/build/bin/linuxArm64/debugTest/test.kexe
+    - ./gradlew linuxArm64StandaloneTest jvmTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - linux
+    - docker
+    - arm64
+
+test:macos:arm64:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean macosArm64Test jvmTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+test:ios:arm64:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean iosSimulatorArm64Test --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+test:tvos:arm64:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean tvosSimulatorArm64Test --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+test:watchos:arm64:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean watchosSimulatorArm64Test --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+test:windows:amd64:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean mingwX64Test jvmTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
     - windows
     - amd64
+
+test:js:browser:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean jsBrowserTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+test:wasm:browser:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean wasmJsBrowserTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+test:js:node:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean jsNodeTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+test:wasm:node:
+  stage: test
+  interruptible: true
+  rules:
+    - *if-merge-request
+    - *if-main
+  script:
+    - ./gradlew clean wasmJsNodeTest --stacktrace
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - ssio-api/build/test-results/**/TEST-*.xml
+        - ssio-core/build/test-results/**/TEST-*.xml
+        - ssio-noop/build/test-results/**/TEST-*.xml
+        - ssio-pipeline/build/test-results/**/TEST-*.xml
+        - ssio-vfs/build/test-results/**/TEST-*.xml
+  tags:
+    - macos
+    - arm64
+
+# test:wasi:wasmtime:
+#   stage: test
+#   interruptible: true
+#   rules:
+#     - *if-merge-request
+#     - *if-main
+#   script:
+#     - ./gradlew clean wasmWasiWasmtimeTest --stacktrace
+#   artifacts:
+#     when: always
+#     reports:
+#       junit:
+#         - ssio-core/build/test-results/**/TEST-*.xml
+#   tags:
+#     - macos
+#     - arm64
 
 # ------------------------------ Publish
 
