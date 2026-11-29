@@ -18,8 +18,8 @@ package dev.karmakrafts.ssio
 
 import dev.karmakrafts.ssio.api.AsyncSink
 import dev.karmakrafts.ssio.api.AsyncSource
-import dev.karmakrafts.ssio.api.Path
 import dev.karmakrafts.ssio.api.buffered
+import dev.karmakrafts.ssio.api.div
 import dev.karmakrafts.ssio.api.readDouble
 import dev.karmakrafts.ssio.api.readDoubleLe
 import dev.karmakrafts.ssio.api.readFloat
@@ -64,14 +64,14 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.uuid.Uuid
 
-class AsyncSystemFileSystemReadWriteTest {
+class AsyncSystemFileSystemReadWriteTest : FileSystemTestContext() {
     private suspend inline fun <T> testReadWrite( // @formatter:off
         value: T, 
         crossinline write: suspend AsyncSink.(T) -> Unit,
         crossinline read: suspend AsyncSource.() -> T,
         crossinline asserter: (T, T) -> Unit
     ) { // @formatter:on
-        val path = Path("test_extensions_${Uuid.random()}.bin")
+        val path = AsyncSystemFileSystem.getTempDirectory() / "test_extensions_${Uuid.random()}.bin"
         try {
             AsyncSystemFileSystem.sink(path).buffered().use { it.write(value) }
             val readValue = AsyncSystemFileSystem.source(path).buffered().use { it.read() }

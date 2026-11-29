@@ -149,14 +149,14 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
 
     @Test
     fun createFile() = runTest {
-        val path = Path("baz") / "test.txt"
+        val path = AsyncSystemFileSystem.getTempDirectory() / "baz" / "test.txt"
         AsyncSystemFileSystem.sink(path).use {}
         AsyncSystemFileSystem.delete(path)
     }
 
     @Test
     fun checkIfFileExists() = runTest {
-        val path = Path("foo") / "test.txt"
+        val path = AsyncSystemFileSystem.getTempDirectory() / "foo" / "test.txt"
         AsyncSystemFileSystem.delete(path, mustExist = false)
         assertFalse(AsyncSystemFileSystem.exists(path))
         AsyncSystemFileSystem.sink(path).use {}
@@ -166,7 +166,7 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
 
     @Test
     fun listFiles() = runTest {
-        val dir = Path("foo") / "bar"
+        val dir = AsyncSystemFileSystem.getTempDirectory() / "foo" / "bar"
         val path = dir / "test.txt"
         AsyncSystemFileSystem.delete(path, mustExist = false)
         var entries = AsyncSystemFileSystem.list(dir)
@@ -179,7 +179,7 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
 
     @Test
     fun readAndWriteFile() = runTest {
-        val path = Path("baz") / "test2.bin"
+        val path = AsyncSystemFileSystem.getTempDirectory() / "baz" / "test2.bin"
         AsyncSystemFileSystem.sink(path).buffered().use { sink ->
             sink.writeString(testData)
         }
