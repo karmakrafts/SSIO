@@ -390,119 +390,25 @@ test:wasm:node:
 
 # ------------------------------ Publish
 
-publish:maven:initStagingRepo:
+publish:snapshot:maven:
   stage: publish
   rules:
     - *if-main
-    - *if-release
   script:
-    - ./gradlew closeStagingRepositories initializeSonatypeStagingRepository
+    - ./gradlew publishAllPublicationsToGitLabRepository publishAggregationToCentralSnapshots
   tags:
     - macos
 
-publish:maven:jvmAndAndroid:
+publish:release:maven:
   stage: publish
-  needs:
-    - publish:maven:initStagingRepo
   rules:
-    - *if-main
     - *if-release
   script:
-    - |
-      ./gradlew \
-      findSonatypeStagingRepository \
-      publish{Jvm,Android}PublicationToGitLabRepository \
-      publish{Jvm,Android}PublicationToSonatypeRepository
+    - ./gradlew publishAllPublicationsToGitLabRepository publishAggregationToCentralPortal
   tags:
     - macos
 
-publish:maven:web:
-  stage: publish
-  needs:
-    - publish:maven:initStagingRepo
-  rules:
-    - *if-main
-    - *if-release
-  script:
-    - |
-      ./gradlew \
-      findSonatypeStagingRepository \
-      publish{Js,WasmJs}PublicationToGitLabRepository \
-      publish{Js,WasmJs}PublicationToSonatypeRepository
-  tags:
-    - macos
-
-publish:maven:linux:
-  stage: publish
-  needs:
-    - publish:maven:initStagingRepo
-  rules:
-    - *if-main
-    - *if-release
-  script:
-    - |
-      gradle \
-      findSonatypeStagingRepository \
-      publishLinux{X64,Arm64}PublicationToGitLabRepository \
-      publishLinux{X64,Arm64}PublicationToSonatypeRepository
-  tags:
-    - linux
-    - docker
-    - amd64
-
-publish:maven:apple:
-  stage: publish
-  needs:
-    - publish:maven:initStagingRepo
-  rules:
-    - *if-main
-    - *if-release
-  script:
-    - |
-      ./gradlew \
-      findSonatypeStagingRepository \
-      publish{MacosArm64,IosArm64,IosSimulatorArm64,TvosArm64,TvosSimulatorArm64,WatchosArm64,WatchosArm32,WatchosSimulatorArm64}PublicationToGitLabRepository \
-      publish{MacosArm64,IosArm64,IosSimulatorArm64,TvosArm64,TvosSimulatorArm64,WatchosArm64,WatchosArm32,WatchosSimulatorArm64}PublicationToSonatypeRepository
-  tags:
-    - macos
-
-publish:maven:windows:
-  stage: publish
-  needs:
-    - publish:maven:initStagingRepo
-  rules:
-    - *if-main
-    - *if-release
-  script:
-    - |
-      ./gradlew `
-      findSonatypeStagingRepository `
-      publishMingwX64PublicationToGitLabRepository `
-      publishMingwX64PublicationToSonatypeRepository
-  tags:
-    - windows
-    - shell
-    - amd64
-
-publish:maven:finalize:
-  stage: publish
-  needs:
-    - publish:maven:initStagingRepo
-    - publish:maven:linux
-    - publish:maven:apple
-    - publish:maven:windows
-    - publish:maven:jvmAndAndroid
-    - publish:maven:web
-  script:
-    - |
-      ./gradlew \
-      publishKotlinMultiplatformPublicationToGitLabRepository \
-      publishKotlinMultiplatformPublicationToSonatypeRepository \
-      closeAndReleaseSonatypeStagingRepository
-  tags:
-    - macos
-
-publish:documentation:
+publish-documentation:
   stage: publish
   rules:
     - *if-release
