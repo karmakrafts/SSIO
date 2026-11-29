@@ -100,21 +100,29 @@ private data class IoPipelineImpl(
     }
 
     override suspend fun readAtMostTo(sink: Buffer, byteCount: Long): Long {
+        require(byteCount >= 0) { "byteCount must be non-negative" }
         var remaining = byteCount
         var readTotal = 0L
         while (remaining > 0) {
-            val toRead = min(remaining, CHUNK_SIZE.toLong())
-            opIndex = 0
-            if (source.readAtMostTo(currentInput, toRead) == -1L) break
-            for (transform in transforms) {
-                currentOutput.clear()
-                transform(currentInput, currentOutput)
+            if (currentOutput.size == 0L) {
+                backBuffer.clear()
+                frontBuffer.clear()
+                opIndex = 0
+                val toRead = min(remaining, CHUNK_SIZE.toLong())
+                if (source.readAtMostTo(currentInput, toRead) == -1L) {
+                    return if (readTotal == 0L) -1L else readTotal
+                }
+                for (transform in transforms) {
+                    currentOutput.clear()
+                    transform(currentInput, currentOutput)
+                    opIndex++
+                }
                 opIndex++
             }
-            val chunkSize = currentOutput.size
+            val chunkSize = min(remaining, currentOutput.size)
             remaining -= chunkSize
             readTotal += chunkSize
-            currentOutput.transferTo(sink)
+            sink.write(currentOutput, chunkSize)
         }
         return readTotal
     }
