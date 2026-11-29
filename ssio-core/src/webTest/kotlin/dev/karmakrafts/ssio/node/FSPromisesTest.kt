@@ -28,7 +28,7 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalWasmJsInterop::class)
 class FSPromisesTest {
     @Test
-    fun `Open and close FileHandle`() = runTest {
+    fun openAndCloseFileHandle() = runTest {
         if (!isNode) {
             println("This is not NodeJS, skipping test")
             println()
@@ -39,7 +39,7 @@ class FSPromisesTest {
     }
 
     @Test
-    fun `Write to and read from file`() = runTest {
+    fun writeToAndReadFromFile() = runTest {
         if (!isNode) {
             println("This is not NodeJS, skipping test")
             println()

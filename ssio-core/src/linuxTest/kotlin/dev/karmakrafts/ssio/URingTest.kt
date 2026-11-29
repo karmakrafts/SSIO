@@ -39,12 +39,12 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalForeignApi::class, ExperimentalNativeApi::class)
 class URingTest {
     @Test
-    fun `Check if available`() {
+    fun checkIfAvailable() {
         assertTrue(isUringAvailable)
     }
 
     @Test
-    fun `Read and write file`() = runTest {
+    fun readAndWriteFile() = runTest {
         val testData = "Hello, World!"
         val path = Path("baz") / "uring_test.txt"
         val ring = URing(8U)

@@ -23,7 +23,7 @@ import kotlin.test.assertTrue
 
 class OsTest {
     @Test
-    fun `Get temporary directory`() = runTest {
+    fun getTemporaryDirectory() = runTest {
         if (!isNode) {
             println("This is not NodeJS, skipping test")
             println()
