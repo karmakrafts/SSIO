@@ -32,10 +32,14 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.allocArray
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.toKStringFromUtf8
+import kotlinx.io.IOException
+import platform.posix.EINTR
 import platform.posix.PATH_MAX
+import platform.posix.errno
 import platform.posix.fsync
 import platform.posix.getcwd
 import platform.posix.getenv
+import platform.posix.strerror
 
 private val fileSourceFactory: suspend (Path) -> AsyncRawSource = if (isUringAvailable) { path ->
     URingFileSource(NativeFile.create(path))
@@ -48,7 +52,11 @@ private val fileSinkFactory: suspend (Path, Boolean) -> AsyncRawSink = if (isUri
 else { path, append -> CIOFileSink(NativeFile.create(path, true, append)) }
 
 internal actual fun platformSyncFd(fd: Int) {
-    fsync(fd)
+    var result: Int
+    do {
+        result = fsync(fd)
+    } while (result < 0 && errno == EINTR)
+    if (result < 0) throw IOException("Could not sync file: ${strerror(errno)?.toKStringFromUtf8()}")
 }
 
 internal actual fun platformGetCwd(): String = memScoped {

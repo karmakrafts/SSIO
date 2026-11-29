@@ -16,83 +16,92 @@
 
 package dev.karmakrafts.ssio
 
-import dev.karmakrafts.ssio.api.Path
 import dev.karmakrafts.ssio.api.div
 import dev.karmakrafts.ssio.api.use
+import dev.karmakrafts.ssio.cio.CIOFileSink
+import dev.karmakrafts.ssio.cio.CIOFileSource
 import dev.karmakrafts.ssio.cio.NativeFile
 import dev.karmakrafts.ssio.uring.URing
 import dev.karmakrafts.ssio.uring.URingCompletionQueueEntry
 import dev.karmakrafts.ssio.uring.isUringAvailable
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.pin
-import kotlinx.cinterop.pointed
+import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.toKStringFromUtf8
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
+import platform.posix.getenv
 import platform.posix.strerror
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalForeignApi::class, ExperimentalNativeApi::class)
 class URingTest {
     @Test
-    fun checkIfAvailable() {
-        assertTrue(isUringAvailable)
+    fun checkIfAvailable() = runTest {
+        println("io_uring available: $isUringAvailable")
+        if (getenv("SSIO_DISABLE_URING") != null) assertFalse(isUringAvailable)
+        if (isUringAvailable) {
+            URing(8U).close()
+        }
+        else {
+            assertFailsWith<IllegalStateException> { URing(8U) }
+            val path = AsyncSystemFileSystem.getTempDirectory() / "ssio_fallback_${Uuid.random()}.bin"
+            try {
+                AsyncSystemFileSystem.sink(path).use { assertIs<CIOFileSink>(it) }
+                AsyncSystemFileSystem.source(path).use { assertIs<CIOFileSource>(it) }
+            }
+            finally {
+                AsyncSystemFileSystem.delete(path, mustExist = false)
+            }
+        }
     }
 
     @Test
     fun readAndWriteFile() = runTest {
+        if (!isUringAvailable) {
+            assertFailsWith<IllegalStateException> { URing(8U) }
+            return@runTest
+        }
         val testData = "Hello, World!"
-        val path = Path("baz") / "uring_test.txt"
-        val ring = URing(8U)
-        // Write a single file
-        NativeFile.create(path, writable = true, append = false).use { file ->
-            val data = testData.encodeToByteArray()
-            val pinnedData = data.pin()
-            ring.createSubmission().prepareWrite(file.fd, pinnedData.addressOf(0), data.size.toUInt())
-            ring.submit()
-            val completions = ArrayList<URingCompletionQueueEntry>(4)
-            var completionCount = ring.peekCompletions(completions, 4)
-            while (completionCount == 0) {
-                yield()
-                completionCount = ring.peekCompletions(completions, 4)
+        val path = AsyncSystemFileSystem.getTempDirectory() / "ssio_uring_${Uuid.random()}.bin"
+        try {
+            URing(8U).use { ring ->
+                suspend fun awaitCompletion(): Int {
+                    val completions = ArrayList<URingCompletionQueueEntry>(1)
+                    while (ring.peekCompletions(completions, 1) == 0) yield()
+                    val result = completions.single().result
+                    ring.advance(1)
+                    assertTrue(result >= 0, "IO error: ${strerror(-result)?.toKStringFromUtf8()}")
+                    return result
+                }
+                NativeFile.create(path, writable = true).use { file ->
+                    val data = testData.encodeToByteArray()
+                    data.usePinned { pinnedData ->
+                        ring.createSubmission().prepareWrite(file.fd, pinnedData.addressOf(0), data.size.toUInt())
+                        assertEquals(1, ring.submit())
+                        assertEquals(data.size, awaitCompletion())
+                    }
+                }
+                NativeFile.create(path).use { file ->
+                    val buffer = ByteArray(4096)
+                    buffer.usePinned { pinnedBuffer ->
+                        ring.createSubmission().prepareRead(file.fd, pinnedBuffer.addressOf(0), buffer.size.toUInt())
+                        assertEquals(1, ring.submit())
+                        val readTotal = awaitCompletion()
+                        assertEquals(testData, buffer.decodeToString(0, readTotal))
+                    }
+                }
             }
-            for (index in 0..<completionCount) {
-                val completion = completions[index]
-                val rawCompletion = completion.address.pointed
-                val result = rawCompletion.res
-                assert(result >= 0) { "Error while writing file: ${strerror(result)?.toKStringFromUtf8()}" }
-            }
-            ring.advance(completionCount)
-            pinnedData.unpin()
         }
-        // Read a single file
-        NativeFile.create(path).use { file ->
-            val buffer = ByteArray(4096)
-            val pinnedBuffer = buffer.pin()
-            ring.createSubmission().prepareRead(file.fd, pinnedBuffer.addressOf(0), buffer.size.toUInt())
-            ring.submit()
-            val completions = ArrayList<URingCompletionQueueEntry>(4)
-            var completionCount = ring.peekCompletions(completions, 4)
-            while (completionCount == 0) {
-                yield()
-                completionCount = ring.peekCompletions(completions, 4)
-            }
-            var readTotal = 0L
-            for (index in 0..<completionCount) {
-                val completion = completions[index]
-                val rawCompletion = completion.address.pointed
-                val result = rawCompletion.res
-                assert(result >= 0) { "Error while reading file: ${strerror(result)?.toKStringFromUtf8()}" }
-                readTotal += result
-            }
-            ring.advance(completionCount)
-            assertEquals(testData, buffer.sliceArray(0..<readTotal.toInt()).decodeToString())
-            pinnedBuffer.unpin()
+        finally {
+            AsyncSystemFileSystem.delete(path, mustExist = false)
         }
-        ring.close()
     }
 }

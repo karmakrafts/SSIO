@@ -39,14 +39,15 @@ internal class CIOFileSource(
 
     override suspend fun readAtMostTo(sink: Buffer, byteCount: Long): Long {
         check(!isClosed.load()) { "AsyncRawSource is already closed" }
+        require(byteCount >= 0) { "byteCount must not be negative" }
         var remaining = byteCount
         var readTotal = 0L
         while (remaining > 0) {
             val chunkSize = min(CHUNK_SIZE.toLong(), remaining).toInt()
             val bytesRead = file.read(pinnedBuffer.addressOf(0), chunkSize.toUInt())
-            if (bytesRead == 0L) return -1L
+            if (bytesRead == 0L) return if (readTotal == 0L) -1L else readTotal
             sink.write(buffer, 0, bytesRead.toInt())
-            remaining -= chunkSize
+            remaining -= bytesRead
             readTotal += bytesRead
         }
         return readTotal

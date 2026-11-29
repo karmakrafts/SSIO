@@ -19,10 +19,13 @@ package dev.karmakrafts.ssio.uring
 import dev.karmakrafts.ssio.api.AsyncRawSink
 import dev.karmakrafts.ssio.cio.NativeFile
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.Pinned
 import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.pin
+import kotlinx.cinterop.usePinned
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.io.Buffer
+import kotlinx.io.EOFException
+import kotlinx.io.IOException
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.math.min
@@ -36,41 +39,49 @@ internal class URingFileSink( // @formatter:off
     }
 
     private val isClosed: AtomicBoolean = AtomicBoolean(false)
-    private var offset: AtomicLong = AtomicLong(0L)
+    private val offset: AtomicLong = AtomicLong(0L)
     private val buffer: ByteArray = ByteArray(CHUNK_SIZE)
-    private val pinnedBuffer: Pinned<ByteArray> = buffer.pin()
+    private val mutex: Mutex = Mutex()
 
-    override suspend fun write(source: Buffer, byteCount: Long) {
+    override suspend fun write(source: Buffer, byteCount: Long): Unit = mutex.withLock {
         check(!isClosed.load()) { "URingFileSink is already closed" }
-        var remaining = min(source.size, byteCount)
+        require(byteCount >= 0L) { "byteCount must not be negative" }
+        var remaining = min(byteCount, source.size)
         while (remaining > 0) {
             val chunkSize = min(CHUNK_SIZE.toLong(), remaining).toInt()
             val bytesRead = source.readAtMostTo(buffer, 0, chunkSize)
-            if (bytesRead == -1) break // We reached EOF while reading the current source
-            URingDispatcher.op { entry ->
-                entry.prepareWrite(
-                    fd = file.fd,
-                    buf = pinnedBuffer.addressOf(0),
-                    size = bytesRead.toUInt(),
-                    offset = offset.fetchAndAdd(bytesRead.toLong()).toULong()
-                )
+            if (bytesRead <= 0) throw EOFException("Not enough bytes in source")
+            buffer.usePinned { pinnedBuffer ->
+                var written = 0
+                while (written < bytesRead) {
+                    val bytesWritten = URingDispatcher.op { entry ->
+                        entry.prepareWrite(
+                            fd = file.fd,
+                            buf = pinnedBuffer.addressOf(written),
+                            size = (bytesRead - written).toUInt(),
+                            offset = offset.load().toULong()
+                        )
+                    }
+                    if (bytesWritten == 0) throw IOException("io_uring write made no progress")
+                    val _ = offset.fetchAndAdd(bytesWritten.toLong())
+                    written += bytesWritten
+                }
             }
-            remaining -= chunkSize
+            remaining -= bytesRead
         }
     }
 
-    override suspend fun flush() {
+    override suspend fun flush(): Unit = mutex.withLock {
         check(!isClosed.load()) { "URingFileSink is already closed" }
         URingDispatcher.op { entry ->
             entry.prepareFlush(file.fd)
         }
     }
 
-    override suspend fun close() {
+    override suspend fun close() = mutex.withLock {
         check(isClosed.compareAndSet(expectedValue = false, newValue = true)) {
             "URingFileSink is already closed"
         }
-        pinnedBuffer.unpin()
         file.close()
     }
 
@@ -78,7 +89,6 @@ internal class URingFileSink( // @formatter:off
         check(isClosed.compareAndSet(expectedValue = false, newValue = true)) {
             "URingFileSink is already closed"
         }
-        pinnedBuffer.unpin()
         file.closeAbruptly()
     }
 }

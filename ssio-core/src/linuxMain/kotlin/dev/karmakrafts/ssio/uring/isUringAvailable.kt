@@ -29,10 +29,10 @@ import platform.posix.getenv
 internal val isUringAvailable: Boolean by lazy {
     // Allow force-disabling liburing support on Linux using environment
     if (getenv("SSIO_DISABLE_URING") != null) return@lazy false
-    // In order to determine if io_uring is supported, we probe by initializing a ring
+    // Probe the same ring size used by the dispatcher, including host resource limits.
     memScoped {
         val ring = alloc<io_uring>()
-        val result = io_uring_queue_init(2U, ring.ptr, 0U)
+        val result = io_uring_queue_init(URingDispatcher.RING_ENTRIES.toUInt(), ring.ptr, 0U)
         if (result < 0) return@memScoped false
         io_uring_queue_exit(ring.ptr)
         true

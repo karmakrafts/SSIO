@@ -4,6 +4,12 @@
 
 - Fixed broken Maven Central publication, due to mismatched staging repositories
 
+### Fixed
+
+- Linux tests and file IO on hosts without io_uring support
+- Native file EOF handling, partial writes, overwrite behavior and IO error reporting
+- Linux io_uring completion batches and sequential file offsets
+
 ## [1.3.0]
 
 ### Changed

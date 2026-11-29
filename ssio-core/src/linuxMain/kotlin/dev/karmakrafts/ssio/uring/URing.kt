@@ -25,7 +25,10 @@ import kotlinx.cinterop.free
 import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.nativeHeap
+import kotlinx.cinterop.pointed
 import kotlinx.cinterop.ptr
+import kotlinx.cinterop.value
+import liburing.IORING_SETUP_SQPOLL
 import liburing.io_uring
 import liburing.io_uring_cq_advance
 import liburing.io_uring_cqe
@@ -33,20 +36,34 @@ import liburing.io_uring_get_sqe
 import liburing.io_uring_peek_batch_cqe
 import liburing.io_uring_queue_exit
 import liburing.io_uring_queue_init
+import liburing.io_uring_sq_ready
 import liburing.io_uring_submit
 
 @OptIn(ExperimentalForeignApi::class)
 internal value class URing(
     val address: CPointer<io_uring>
 ) : AutoCloseable {
+    companion object {
+        private fun allocate(entries: UInt): CPointer<io_uring> {
+            check(isUringAvailable) { "Cannot create URing instance when kernel doesn't support it" }
+            require(entries != 0U && entries and (entries - 1U) == 0U) {
+                "URing entry count must be a power of 2"
+            }
+            val ring = nativeHeap.alloc<io_uring>().ptr
+            val result = io_uring_queue_init(entries, ring, 0U)
+            if (result != 0) {
+                nativeHeap.free(ring)
+                error("Could not initialize URing instance: $result")
+            }
+            return ring
+        }
+    }
+
     init {
         check(isUringAvailable) { "Cannot create URing instance when kernel doesn't support it" }
     }
 
-    constructor(entries: UInt) : this(nativeHeap.alloc<io_uring>().apply {
-        require(entries and 1U == 0U) { "URing entry count must be a power of 2" }
-        check(io_uring_queue_init(entries, ptr, 0U) == 0) { "Could not initialize URing instance" }
-    }.ptr)
+    constructor(entries: UInt) : this(allocate(entries))
 
     fun createSubmission(): URingSubmissionQueueEntry =
         URingSubmissionQueueEntry(checkNotNull(io_uring_get_sqe(address)))
@@ -63,6 +80,22 @@ internal value class URing(
     }
 
     fun submit() = io_uring_submit(address)
+
+    // Requires serialized SQ access, with no concurrent submitting io_uring_enter.
+    // Without SQPOLL there is no asynchronous consumer that could race this retraction.
+    fun discardPendingSubmission(): Boolean {
+        check(address.pointed.flags and IORING_SETUP_SQPOLL == 0U) {
+            "Cannot retract submissions with SQPOLL enabled"
+        }
+        val pending = io_uring_sq_ready(address)
+        if (pending == 0U) return false
+        check(pending == 1U) { "Expected at most one unconsumed submission" }
+        val sq = address.pointed.sq
+        sq.sqe_tail -= 1U
+        sq.sqe_head = sq.sqe_tail
+        sq.ktail!!.pointed.value = sq.sqe_tail
+        return true
+    }
 
     fun advance(completionCount: Int) = io_uring_cq_advance(address, completionCount.toUInt())
 

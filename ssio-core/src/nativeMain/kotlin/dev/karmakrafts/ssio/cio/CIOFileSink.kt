@@ -39,6 +39,7 @@ internal class CIOFileSink(
 
     override suspend fun write(source: Buffer, byteCount: Long) {
         check(!isClosed.load()) { "AsyncRawSink is already closed" }
+        require(byteCount >= 0) { "byteCount must not be negative" }
         val toWrite = min(source.size, byteCount)
         var remaining = toWrite
         while (remaining > 0) {
@@ -46,7 +47,7 @@ internal class CIOFileSink(
             val bytesRead = source.readAtMostTo(buffer, 0, chunkSize)
             if (bytesRead == -1) break
             file.write(pinnedBuffer.addressOf(0), bytesRead.toUInt())
-            remaining -= chunkSize
+            remaining -= bytesRead
         }
     }
 
