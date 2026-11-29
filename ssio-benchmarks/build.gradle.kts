@@ -19,9 +19,7 @@
 import dev.karmakrafts.conventions.configureJava
 import dev.karmakrafts.conventions.kotlin.defaultCompilerOptions
 import dev.karmakrafts.conventions.kotlin.withJvm
-import dev.karmakrafts.conventions.kotlin.withLinux
-import dev.karmakrafts.conventions.kotlin.withMacos
-import dev.karmakrafts.conventions.kotlin.withMingw
+import dev.karmakrafts.conventions.kotlin.withNative
 import dev.karmakrafts.conventions.kotlin.withNodeJs
 import dev.karmakrafts.conventions.kotlin.withWeb
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
@@ -39,9 +37,7 @@ kotlin {
     }
     defaultCompilerOptions()
     withJvm()
-    withLinux()
-    withMingw()
-    withMacos()
+    withNative()
     withWeb {
         withNodeJs()
     }
