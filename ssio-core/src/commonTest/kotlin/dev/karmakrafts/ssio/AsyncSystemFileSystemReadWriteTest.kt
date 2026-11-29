@@ -62,6 +62,7 @@ import kotlinx.io.bytestring.ByteString
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.uuid.Uuid
 
 class AsyncSystemFileSystemReadWriteTest {
     private suspend inline fun <T> testReadWrite( // @formatter:off
@@ -70,7 +71,7 @@ class AsyncSystemFileSystemReadWriteTest {
         crossinline read: suspend AsyncSource.() -> T,
         crossinline asserter: (T, T) -> Unit
     ) { // @formatter:on
-        val path = Path("test_extensions_${value.hashCode()}.bin")
+        val path = Path("test_extensions_${Uuid.random()}.bin")
         try {
             AsyncSystemFileSystem.sink(path).buffered().use { it.write(value) }
             val readValue = AsyncSystemFileSystem.source(path).buffered().use { it.read() }
@@ -109,6 +110,19 @@ class AsyncSystemFileSystemReadWriteTest {
     @Test
     fun readAndWriteIntLe() = runTest {
         testReadWrite(0x12345678, AsyncSink::writeIntLe, AsyncSource::readIntLe, ::assertEquals)
+    }
+
+    @Test
+    fun readAndWriteSameValueOverlappingCalls() = runTest {
+        testReadWrite(
+            0x12345678,
+            { value ->
+                writeInt(value)
+                testReadWrite(value, AsyncSink::writeIntLe, AsyncSource::readIntLe, ::assertEquals)
+            },
+            AsyncSource::readInt,
+            ::assertEquals
+        )
     }
 
     @Test
