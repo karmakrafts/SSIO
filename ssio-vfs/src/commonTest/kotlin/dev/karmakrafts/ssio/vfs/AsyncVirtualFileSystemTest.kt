@@ -17,6 +17,7 @@
 package dev.karmakrafts.ssio.vfs
 
 import dev.karmakrafts.ssio.api.Path
+import dev.karmakrafts.ssio.api.Paths
 import dev.karmakrafts.ssio.api.buffered
 import dev.karmakrafts.ssio.api.div
 import dev.karmakrafts.ssio.api.readPrefixedString
@@ -36,6 +37,7 @@ import kotlin.test.assertTrue
 
 class AsyncVirtualFileSystemTest {
     companion object {
+        private val root: Path = Path(Paths.separator)
         private val testData: String = """
             Lorem ipsum dolor sit amet, consetetur sadipscing elitr, 
             sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. 
@@ -123,8 +125,8 @@ class AsyncVirtualFileSystemTest {
 
     @Test
     fun customWorkingAndTempDirectoriesAreReturned() = runTest {
-        val workingDirectory = Path("/workspace")
-        val tempDirectory = Path("/scratch")
+        val workingDirectory = root / "workspace"
+        val tempDirectory = root / "scratch"
         AsyncVirtualFileSystem(workingDirectory, tempDirectory).use { vfs ->
             assertEquals(workingDirectory, vfs.getWorkingDirectory())
             assertEquals(tempDirectory, vfs.getTempDirectory())
@@ -134,15 +136,15 @@ class AsyncVirtualFileSystemTest {
 
     @Test
     fun defaultTempDirectoryIsInsideWorkingDirectory() = runTest {
-        AsyncVirtualFileSystem(Path("/workspace")).use { vfs ->
-            assertEquals(Path("/workspace") / "tmp", vfs.getTempDirectory())
+        AsyncVirtualFileSystem(root / "workspace").use { vfs ->
+            assertEquals(root / "workspace" / "tmp", vfs.getTempDirectory())
         }
     }
 
     @Test
     fun absolutePathsAreNormalizedWithoutWorkingDirectoryPrefix() = runTest {
-        AsyncVirtualFileSystem(Path("/workspace")).use { vfs ->
-            assertEquals(Path("/other") / "file.bin", vfs.resolve(Path("/other/child/../file.bin")))
+        AsyncVirtualFileSystem(root / "workspace").use { vfs ->
+            assertEquals(root / "other" / "file.bin", vfs.resolve(root / "other" / "child" / ".." / "file.bin"))
         }
     }
 
@@ -175,18 +177,18 @@ class AsyncVirtualFileSystemTest {
 
     @Test
     fun relativeDirectoriesUseWorkingDirectory() = runTest {
-        AsyncVirtualFileSystem(Path("/workspace")).use { vfs ->
+        AsyncVirtualFileSystem(root / "workspace").use { vfs ->
             vfs.createDirectories(Path("child"))
-            assertTrue(vfs.exists(Path("/workspace") / "child"))
+            assertTrue(vfs.exists(root / "workspace" / "child"))
             assertEquals(listOf(Path("child")), vfs.list(Path("")))
         }
     }
 
     @Test
     fun relativeFilesAreAccessibleThroughAbsolutePaths() = runTest {
-        AsyncVirtualFileSystem(Path("/workspace")).use { vfs ->
+        AsyncVirtualFileSystem(root / "workspace").use { vfs ->
             val relativePath = Path("child") / "file.bin"
-            val absolutePath = Path("/workspace") / relativePath
+            val absolutePath = root / "workspace" / relativePath
             vfs.sink(relativePath).use { it.write(Buffer().apply { writeByte(7) }, 1) }
             assertTrue(vfs.exists(absolutePath))
             val output = Buffer()
@@ -202,8 +204,8 @@ class AsyncVirtualFileSystemTest {
         AsyncVirtualFileSystem().use { vfs ->
             val path = Path("parent") / "child"
             vfs.createDirectories(path)
-            assertTrue(vfs.exists(Path("parent/unused/../child")))
-            assertTrue(assertNotNull(vfs.metadataOrNull(Path("parent/./child"))).isDirectory)
+            assertTrue(vfs.exists(Path("parent") / "unused" / ".." / "child"))
+            assertTrue(assertNotNull(vfs.metadataOrNull(Path("parent") / "." / "child")).isDirectory)
         }
     }
 
@@ -354,6 +356,6 @@ class AsyncVirtualFileSystemTest {
         vfs.close()
         assertFalse(vfs.exists(path))
         assertFalse(vfs.exists(Path("parent")))
-        assertTrue(vfs.list(Path("/")).isEmpty())
+        assertTrue(vfs.list(root).isEmpty())
     }
 }

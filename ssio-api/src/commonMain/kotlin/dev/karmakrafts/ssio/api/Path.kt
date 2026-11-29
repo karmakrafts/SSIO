@@ -139,7 +139,7 @@ public fun Path.getDriveLetter(): String? {
     val separator = Paths.driveSeparator ?: return null
     val value = toString()
     return when {
-        separator in value -> value.substring(0, value.indexOf(separator))
+        separator in value -> value.substring(0, value.indexOf(separator) + separator.length)
         else -> null
     }
 }

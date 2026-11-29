@@ -16,10 +16,9 @@
 
 package dev.karmakrafts.ssio
 
-import dev.karmakrafts.kplatform.OsFamily
-import dev.karmakrafts.kplatform.Platform
 import dev.karmakrafts.ssio.api.AsyncFileSystem
 import dev.karmakrafts.ssio.api.Path
+import dev.karmakrafts.ssio.api.Paths
 import dev.karmakrafts.ssio.api.div
 import dev.karmakrafts.ssio.api.normalize
 import dev.karmakrafts.ssio.api.toKxio
@@ -48,7 +47,7 @@ internal abstract class AbstractAsyncFileSystem : AsyncFileSystem {
         else when {
             // Since kotlinx.io on Windows allows mixing separators, we sanitize everything
             // TODO: find a better solution for this or implement list from scratch?
-            Platform.os.family == OsFamily.WINDOWS -> SystemFileSystem.list(path.toKxio())
+            Paths.separator == "\\" -> SystemFileSystem.list(path.toKxio())
                 .map { entry -> Path(entry.toString().replace('/', '\\')) }
 
             else -> SystemFileSystem.list(path.toKxio()).map(KxioPath::toSsio)

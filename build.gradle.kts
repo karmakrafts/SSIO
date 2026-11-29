@@ -19,6 +19,7 @@ import dev.karmakrafts.conventions.apache2License
 import dev.karmakrafts.conventions.defaultDependencyLocking
 import dev.karmakrafts.conventions.setRepository
 import dev.karmakrafts.conventions.signPublications
+import org.jetbrains.kotlin.gradle.targets.js.npm.tasks.RootPackageJsonTask
 
 plugins {
     alias(libs.plugins.dokka) apply false
@@ -31,6 +32,17 @@ plugins {
 
 group = "dev.karmakrafts.ssio"
 version = GitLabCI.getDefaultVersion(libs.versions.ssio)
+
+// TODO: get rid of this workaround
+if (File.separatorChar == '\\') {
+    tasks.withType<RootPackageJsonTask>().configureEach {
+        doLast {
+            // Yarn workspace globs require forward slashes, including on Windows.
+            val packageJson = rootPackageJsonFile.get().asFile
+            packageJson.writeText(packageJson.readText().replace("\\\\", "/"))
+        }
+    }
+}
 
 subprojects {
     group = rootProject.group

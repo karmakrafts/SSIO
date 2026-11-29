@@ -25,7 +25,7 @@ private fun getPathSeparator(): String {
 
 public actual object Paths {
     public actual val separator: String = getPathSeparator()
-    public actual val driveSeparator: String? = null
+    public actual val driveSeparator: String? = if (separator == "\\") ":" else null
     public actual val currentDirectoryDelimiter: String = "."
     public actual val parentDirectoryDelimiter: String = ".."
     public actual val extensionDelimiter: String = "."

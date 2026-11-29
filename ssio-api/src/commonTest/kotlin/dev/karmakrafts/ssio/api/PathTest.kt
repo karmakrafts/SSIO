@@ -90,6 +90,16 @@ class PathTest {
     }
 
     @Test
+    fun preservesWindowsDriveWhenNormalizing() {
+        if (Paths.separator != "\\") return
+        val root = Path("C:\\")
+        assertTrue(root.isAbsolute)
+        assertEquals("C:", root.getDriveLetter())
+        assertEquals(root / "foo", (root / "foo" / "bar" / "..").normalize())
+        assertEquals(root, root.normalize())
+    }
+
+    @Test
     @OptIn(DelicateSsioApi::class)
     fun convertsToAndFromKotlinxIoPaths() {
         for (path in listOf(Path("foo"), Path("foo", "bar.txt"), Path(Paths.separator) / "foo")) {
