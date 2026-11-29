@@ -24,7 +24,10 @@ internal class VfsFileSource(
     private val node: VfsFileNode
 ) : AsyncRawSource {
     override suspend fun readAtMostTo(sink: Buffer, byteCount: Long): Long {
+        require(byteCount >= 0) { "byteCount must not be negative" }
+        if (byteCount == 0L) return 0L
         return node.useBuffer { sourceBuffer ->
+            if (sourceBuffer.size == 0L) return@useBuffer -1L
             val toRead = min(sourceBuffer.size, byteCount)
             sink.write(sourceBuffer, toRead)
             toRead

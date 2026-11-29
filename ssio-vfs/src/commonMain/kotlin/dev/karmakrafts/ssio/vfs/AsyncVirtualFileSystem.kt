@@ -50,7 +50,7 @@ public class AsyncVirtualFileSystem( // @formatter:off
         ) Result.success(rootNode)
         else {
             var node = rootNode
-            for (segment in path.getSegments()) {
+            for (segment in resolvedPath.getSegments()) {
                 try {
                     node = if (create) node.getOrCreateDirectory(segment)
                     else node[segment] as VfsDirectoryNode
@@ -100,6 +100,9 @@ public class AsyncVirtualFileSystem( // @formatter:off
         val resolvedPath = resolve(path)
         val parentPath = resolvedPath.parent ?: Path("")
         getDirectoryNode(parentPath).onSuccess { directoryNode ->
+            check(!mustExist || directoryNode[path.name] != null) {
+                "Cannot delete file $path as it does not exist"
+            }
             directoryNode -= path.name
         }.onFailure {
             check(!mustExist) { "Cannot delete file $path as it does not exist" }
