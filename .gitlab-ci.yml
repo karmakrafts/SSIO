@@ -120,7 +120,6 @@ test:android:arm64:
       junit:
         - ssio-api/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
         - ssio-core/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
-        - ssio-noop/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
         - ssio-pipeline/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
         - ssio-vfs/build/outputs/androidTest-results/managedDevice/**/TEST-*.xml
   tags:
@@ -134,14 +133,17 @@ test:linux:amd64:
     - *if-merge-request
     - *if-main
   script:
-    - ./gradlew clean linuxX64Test linuxArm64TestBinaries jvmTest --stacktrace
+    - ./gradlew clean linuxX64Test jvmTest 
+      ssio-api:linuxArm64TestBinaries
+      ssio-core:linuxArm64TestBinaries
+      ssio-pipeline:linuxArm64TestBinaries
+      ssio-vfs:linuxArm64TestBinaries --stacktrace
   artifacts:
     name: "ssio-tests-$CI_COMMIT_REF_SLUG"
     when: always
     paths:
       - ssio-api/build/bin/linuxArm64/debugTest/test.kexe
       - ssio-core/build/bin/linuxArm64/debugTest/test.kexe
-      - ssio-noop/build/bin/linuxArm64/debugTest/test.kexe
       - ssio-pipeline/build/bin/linuxArm64/debugTest/test.kexe
       - ssio-vfs/build/bin/linuxArm64/debugTest/test.kexe
     expire_in: 1 days
@@ -149,7 +151,6 @@ test:linux:amd64:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -170,7 +171,6 @@ test:linux:arm64:
   script:
     - chmod +x ssio-api/build/bin/linuxArm64/debugTest/test.kexe
     - chmod +x ssio-core/build/bin/linuxArm64/debugTest/test.kexe
-    - chmod +x ssio-noop/build/bin/linuxArm64/debugTest/test.kexe
     - chmod +x ssio-pipeline/build/bin/linuxArm64/debugTest/test.kexe
     - chmod +x ssio-vfs/build/bin/linuxArm64/debugTest/test.kexe
     - ./gradlew linuxArm64StandaloneTest jvmTest --stacktrace
@@ -180,7 +180,6 @@ test:linux:arm64:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -202,7 +201,6 @@ test:macos:arm64:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -223,7 +221,6 @@ test:ios:arm64:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -244,7 +241,6 @@ test:tvos:arm64:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -265,7 +261,6 @@ test:watchos:arm64:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -286,7 +281,6 @@ test:windows:amd64:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -307,7 +301,6 @@ test:js:browser:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -328,7 +321,6 @@ test:wasm:browser:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -349,7 +341,6 @@ test:js:node:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:
@@ -370,7 +361,6 @@ test:wasm:node:
       junit:
         - ssio-api/build/test-results/**/TEST-*.xml
         - ssio-core/build/test-results/**/TEST-*.xml
-        - ssio-noop/build/test-results/**/TEST-*.xml
         - ssio-pipeline/build/test-results/**/TEST-*.xml
         - ssio-vfs/build/test-results/**/TEST-*.xml
   tags:

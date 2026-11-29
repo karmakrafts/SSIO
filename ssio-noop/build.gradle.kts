@@ -62,7 +62,6 @@ kotlin {
         withDefaultDeviceTests()
     }
     withNative()
-    withLinuxArm64StandaloneTests()
     withJvm()
     withWeb {
         compilerOptions {
