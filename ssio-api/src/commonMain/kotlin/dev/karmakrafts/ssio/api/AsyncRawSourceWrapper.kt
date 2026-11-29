@@ -40,7 +40,7 @@ private class AsyncRawSourceWrapper( // @formatter:off
             while (remaining > 0) {
                 val toRead = min(chunkSize.toLong(), remaining)
                 val read = delegate.readAtMostTo(sink, toRead)
-                if (read == -1L) break
+                if (read == -1L) return@withContext if (readTotal == 0L) -1L else readTotal
                 readTotal += read
                 remaining -= read
                 yield() // Yield between chunks to keep things non-blocking

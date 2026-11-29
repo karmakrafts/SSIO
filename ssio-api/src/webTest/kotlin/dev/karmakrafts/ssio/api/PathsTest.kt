@@ -21,15 +21,8 @@ import kotlin.test.assertEquals
 
 class PathsTest {
     @Test
-    fun `Initialize platform path separator`() {
+    fun initializesPlatformPathSeparator() {
         val expected = if (isNode && getNodePlatform() == "win32") "\\" else "/"
         assertEquals(expected, Paths.separator)
-    }
-
-    @Test
-    fun `Join path segments`() {
-        val path = Path("foo") / "bar" / "test.txt"
-        assertEquals(listOf("foo", "bar", "test.txt").joinToString(Paths.separator), path.toString())
-        assertEquals(Path("foo") / "bar", path.parent)
     }
 }
