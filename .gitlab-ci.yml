@@ -173,7 +173,11 @@ test:linux:arm64:
     - chmod +x ssio-core/build/bin/linuxArm64/debugTest/test.kexe
     - chmod +x ssio-pipeline/build/bin/linuxArm64/debugTest/test.kexe
     - chmod +x ssio-vfs/build/bin/linuxArm64/debugTest/test.kexe
-    - ./gradlew linuxArm64StandaloneTest jvmTest --stacktrace
+    - ./gradlew jvmTest 
+      ssio-api:linuxArm64StandaloneTest
+      ssio-core:linuxArm64StandaloneTest
+      ssio-pipeline:linuxArm64StandaloneTest
+      ssio-vfs:linuxArm64StandaloneTest --stacktrace
   artifacts:
     when: always
     reports:
