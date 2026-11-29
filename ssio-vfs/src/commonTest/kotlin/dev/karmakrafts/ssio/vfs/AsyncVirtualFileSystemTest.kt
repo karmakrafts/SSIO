@@ -43,7 +43,7 @@ class AsyncVirtualFileSystemTest {
     }
 
     @Test
-    fun `Resolve simple relative path`() = runTest {
+    fun resolveSimpleRelativePath() = runTest {
         AsyncVirtualFileSystem().use { vfs ->
             val root = vfs.resolve(Path(""))
             val relativePath = Path("foo") / "bar" / "test.txt"
@@ -57,7 +57,7 @@ class AsyncVirtualFileSystemTest {
     }
 
     @Test
-    fun `Resolve complex relative path`() = runTest {
+    fun resolveComplexRelativePath() = runTest {
         AsyncVirtualFileSystem().use { vfs ->
             val relativePath = Path("foo") / "bar" / ".." / "test.txt"
             val absolutePath = vfs.resolve(relativePath)
@@ -69,7 +69,7 @@ class AsyncVirtualFileSystemTest {
     }
 
     @Test
-    fun `Create file`() = runTest {
+    fun createFile() = runTest {
         AsyncVirtualFileSystem().use { vfs ->
             val path = Path("baz") / "test.txt"
             vfs.sink(path).use {}
@@ -78,7 +78,7 @@ class AsyncVirtualFileSystemTest {
     }
 
     @Test
-    fun `Check if file exists`() = runTest {
+    fun checkIfFileExists() = runTest {
         AsyncVirtualFileSystem().use { vfs ->
             val path = Path("foo") / "test.txt"
             vfs.delete(path, mustExist = false)
@@ -90,7 +90,7 @@ class AsyncVirtualFileSystemTest {
     }
 
     @Test
-    fun `List files`() = runTest {
+    fun listFiles() = runTest {
         AsyncVirtualFileSystem().use { vfs ->
             val dir = Path("foo") / "bar"
             val path = dir / "test.txt"
@@ -105,7 +105,7 @@ class AsyncVirtualFileSystemTest {
     }
 
     @Test
-    fun `Read and write file`() = runTest {
+    fun readAndWriteFile() = runTest {
         AsyncVirtualFileSystem().use { vfs ->
             val path = Path("baz") / "test2.bin"
             vfs.sink(path).buffered().use { sink ->

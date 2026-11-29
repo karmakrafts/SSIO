@@ -131,7 +131,7 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
     }
 
     @Test
-    fun `Resolve simple relative path`() = runTest {
+    fun resolveSimpleRelativePath() = runTest {
         val root = AsyncSystemFileSystem.resolve(Path(""))
         val relativePath = Path("foo") / "bar" / "test.txt"
         val absolutePath = AsyncSystemFileSystem.resolve(relativePath)
@@ -140,7 +140,7 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
     }
 
     @Test
-    fun `Resolve complex relative path`() = runTest {
+    fun resolveComplexRelativePath() = runTest {
         val relativePath = Path("foo") / "bar" / ".." / "test.txt"
         val absolutePath = AsyncSystemFileSystem.resolve(relativePath)
         assertTrue(absolutePath.isAbsolute)
@@ -148,14 +148,14 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
     }
 
     @Test
-    fun `Create file`() = runTest {
+    fun createFile() = runTest {
         val path = Path("baz") / "test.txt"
         AsyncSystemFileSystem.sink(path).use {}
         AsyncSystemFileSystem.delete(path)
     }
 
     @Test
-    fun `Check if file exists`() = runTest {
+    fun checkIfFileExists() = runTest {
         val path = Path("foo") / "test.txt"
         AsyncSystemFileSystem.delete(path, mustExist = false)
         assertFalse(AsyncSystemFileSystem.exists(path))
@@ -165,7 +165,7 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
     }
 
     @Test
-    fun `List files`() = runTest {
+    fun listFiles() = runTest {
         val dir = Path("foo") / "bar"
         val path = dir / "test.txt"
         AsyncSystemFileSystem.delete(path, mustExist = false)
@@ -178,7 +178,7 @@ class AsyncSystemFileSystemTest : FileSystemTestContext() {
     }
 
     @Test
-    fun `Read and write file`() = runTest {
+    fun readAndWriteFile() = runTest {
         val path = Path("baz") / "test2.bin"
         AsyncSystemFileSystem.sink(path).buffered().use { sink ->
             sink.writeString(testData)

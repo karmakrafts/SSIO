@@ -82,134 +82,134 @@ class AsyncSystemFileSystemReadWriteTest {
     }
 
     @Test
-    fun `Read and write Byte`() = runTest {
+    fun readAndWriteByte() = runTest {
         testReadWrite(0xAB.toByte(), AsyncSink::writeByte, AsyncSource::readByte, ::assertEquals)
     }
 
     @Test
-    fun `Read and write Short`() = runTest {
+    fun readAndWriteShort() = runTest {
         testReadWrite(0x1234.toShort(), AsyncSink::writeShort, AsyncSource::readShort, ::assertEquals)
     }
 
     @Test
-    fun `Read and write Int`() = runTest {
+    fun readAndWriteInt() = runTest {
         testReadWrite(0x12345678, AsyncSink::writeInt, AsyncSource::readInt, ::assertEquals)
     }
 
     @Test
-    fun `Read and write Long`() = runTest {
+    fun readAndWriteLong() = runTest {
         testReadWrite(0x1234567890ABCDEF, AsyncSink::writeLong, AsyncSource::readLong, ::assertEquals)
     }
 
     @Test
-    fun `Read and write ShortLe`() = runTest {
+    fun readAndWriteShortLe() = runTest {
         testReadWrite(0x1234.toShort(), AsyncSink::writeShortLe, AsyncSource::readShortLe, ::assertEquals)
     }
 
     @Test
-    fun `Read and write IntLe`() = runTest {
+    fun readAndWriteIntLe() = runTest {
         testReadWrite(0x12345678, AsyncSink::writeIntLe, AsyncSource::readIntLe, ::assertEquals)
     }
 
     @Test
-    fun `Read and write LongLe`() = runTest {
+    fun readAndWriteLongLe() = runTest {
         testReadWrite(0x1234567890ABCDEF, AsyncSink::writeLongLe, AsyncSource::readLongLe, ::assertEquals)
     }
 
     @Test
-    fun `Read and write ByteString`() = runTest {
+    fun readAndWriteByteString() = runTest {
         val bs = ByteString(1, 2, 3, 4, 5)
         testReadWrite(bs, AsyncSink::writeByteString, AsyncSource::readByteString, ::assertEquals)
     }
 
     @Test
-    fun `Read and write ByteArray`() = runTest {
+    fun readAndWriteByteArray() = runTest {
         val ba = byteArrayOf(1, 2, 3, 4, 5)
         testReadWrite(ba, AsyncSink::writeByteArray, AsyncSource::readByteArray, ::assertContentEquals)
     }
 
     @Test
-    fun `Read and write UByte`() = runTest {
+    fun readAndWriteUByte() = runTest {
         testReadWrite(250.toUByte(), AsyncSink::writeUByte, AsyncSource::readUByte, ::assertEquals)
     }
 
     @Test
-    fun `Read and write UShort`() = runTest {
+    fun readAndWriteUShort() = runTest {
         testReadWrite(60000.toUShort(), AsyncSink::writeUShort, AsyncSource::readUShort, ::assertEquals)
     }
 
     @Test
-    fun `Read and write UInt`() = runTest {
+    fun readAndWriteUInt() = runTest {
         testReadWrite(4000000000.toUInt(), AsyncSink::writeUInt, AsyncSource::readUInt, ::assertEquals)
     }
 
     @Test
-    fun `Read and write ULong`() = runTest {
+    fun readAndWriteULong() = runTest {
         testReadWrite(18000000000000000000uL, AsyncSink::writeULong, AsyncSource::readULong, ::assertEquals)
     }
 
     @Test
-    fun `Read and write Float`() = runTest {
+    fun readAndWriteFloat() = runTest {
         testReadWrite(3.14f, AsyncSink::writeFloat, AsyncSource::readFloat) { ex, ac ->
             assertEquals(ex, ac, 0.0001F)
         }
     }
 
     @Test
-    fun `Read and write Double`() = runTest {
+    fun readAndWriteDouble() = runTest {
         testReadWrite(3.1415926535, AsyncSink::writeDouble, AsyncSource::readDouble) { ex, ac ->
             assertEquals(ex, ac, 0.0000001)
         }
     }
 
     @Test
-    fun `Read and write UShortLe`() = runTest {
+    fun readAndWriteUShortLe() = runTest {
         testReadWrite(60000.toUShort(), AsyncSink::writeUShortLe, AsyncSource::readUShortLe, ::assertEquals)
     }
 
     @Test
-    fun `Read and write UIntLe`() = runTest {
+    fun readAndWriteUIntLe() = runTest {
         testReadWrite(4000000000.toUInt(), AsyncSink::writeUIntLe, AsyncSource::readUIntLe, ::assertEquals)
     }
 
     @Test
-    fun `Read and write ULongLe`() = runTest {
+    fun readAndWriteULongLe() = runTest {
         testReadWrite(18000000000000000000uL, AsyncSink::writeULongLe, AsyncSource::readULongLe, ::assertEquals)
     }
 
     @Test
-    fun `Read and write FloatLe`() = runTest {
+    fun readAndWriteFloatLe() = runTest {
         testReadWrite(3.14f, AsyncSink::writeFloatLe, AsyncSource::readFloatLe) { ex, ac ->
             assertEquals(ex, ac, 0.0001F)
         }
     }
 
     @Test
-    fun `Read and write DoubleLe`() = runTest {
+    fun readAndWriteDoubleLe() = runTest {
         testReadWrite(3.1415926535, AsyncSink::writeDoubleLe, AsyncSource::readDoubleLe) { ex, ac ->
             assertEquals(ex, ac, 0.0000001)
         }
     }
 
     @Test
-    fun `Read and write String`() = runTest {
+    fun readAndWriteString() = runTest {
         testReadWrite("Hello, World!", AsyncSink::writeString, AsyncSource::readString, ::assertEquals)
     }
 
     @Test
-    fun `Read and write PrefixedString`() = runTest {
+    fun readAndWritePrefixedString() = runTest {
         testReadWrite("Hello, World!", AsyncSink::writePrefixedString, AsyncSource::readPrefixedString, ::assertEquals)
     }
 
     @Test
-    fun `Read and write PrefixedStringLe`() = runTest {
+    fun readAndWritePrefixedStringLe() = runTest {
         testReadWrite(
             "Hello, World!", AsyncSink::writePrefixedStringLe, AsyncSource::readPrefixedStringLe, ::assertEquals
         )
     }
 
     @Test
-    fun `Read and write List`() = runTest {
+    fun readAndWriteList() = runTest {
         val list = listOf("one", "two", "three")
         testReadWrite(
             list,
@@ -220,7 +220,7 @@ class AsyncSystemFileSystemReadWriteTest {
     }
 
     @Test
-    fun `Read and write ListLe`() = runTest {
+    fun readAndWriteListLe() = runTest {
         val list = listOf("one", "two", "three")
         testReadWrite(
             list,
@@ -231,7 +231,7 @@ class AsyncSystemFileSystemReadWriteTest {
     }
 
     @Test
-    fun `Read and write Map`() = runTest {
+    fun readAndWriteMap() = runTest {
         val map = mapOf(1 to "one", 2 to "two")
         testReadWrite(
             map,
@@ -242,7 +242,7 @@ class AsyncSystemFileSystemReadWriteTest {
     }
 
     @Test
-    fun `Read and write MapLe`() = runTest {
+    fun readAndWriteMapLe() = runTest {
         val map = mapOf(1 to "one", 2 to "two")
         testReadWrite(
             map,
