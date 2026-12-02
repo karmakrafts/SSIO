@@ -16,6 +16,8 @@
 
 package dev.karmakrafts.ssio.api
 
+import dev.karmakrafts.ktls.ThreadLocal
+import dev.karmakrafts.ktls.getValue
 import kotlinx.coroutines.yield
 import kotlinx.io.Buffer
 import kotlin.math.min

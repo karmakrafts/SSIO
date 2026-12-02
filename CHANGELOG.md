@@ -14,15 +14,15 @@
 
 ### Changed
 
-- Updated to Kotlin 2.5.0-RC2
+- Updated to Kotlin 2.5.0
 - Updated to kotlinx.io 0.9.3
 - Updated to kotlinx.benchmark 0.6.0-RC2
 - Updated to Gradle 9.9.3
 - Updated to Android Gradle 9.5.3
-- Updated to Karma Conventions 1.23.0.329-SNAPSHOT
-- Updated to Filament 2.4.0.111-SNAPSHOT
+- Updated to Karma Conventions 1.23.0
+- Updated to Filament 2.4.0
 - Updated to Dokka 2.3.0
-- Updated to Kotlin Wrappers 2026.11.4
+- Updated to Kotlin Wrappers 2026.11.5
 - Switched to NMCP based KAR publishing
 - Switched from OSHI to kPlatform for host detection
 

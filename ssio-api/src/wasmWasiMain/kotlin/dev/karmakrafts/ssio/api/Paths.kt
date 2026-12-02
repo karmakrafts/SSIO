@@ -16,11 +16,10 @@
 
 package dev.karmakrafts.ssio.api
 
-import kotlin.reflect.KProperty
-
-internal interface ThreadLocal<T> {
-    val value: T
-    operator fun getValue(thisRef: Any?, property: KProperty<*>): T = value
+public actual object Paths {
+    public actual val separator: String = "/"
+    public actual val driveSeparator: String? = null
+    public actual val currentDirectoryDelimiter: String = "."
+    public actual val parentDirectoryDelimiter: String = ".."
+    public actual val extensionDelimiter: String = "."
 }
-
-internal expect fun <T> ThreadLocal(initializer: () -> T): ThreadLocal<T>

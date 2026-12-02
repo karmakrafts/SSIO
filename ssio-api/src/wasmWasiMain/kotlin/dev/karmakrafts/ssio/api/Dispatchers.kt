@@ -16,13 +16,8 @@
 
 package dev.karmakrafts.ssio.api
 
-import java.lang.ThreadLocal as JThreadLocal
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 
-private class ThreadLocalImpl<T>(
-    initializer: () -> T
-) : ThreadLocal<T> {
-    private val delegate: JThreadLocal<T> = JThreadLocal.withInitial(initializer)
-    override val value: T get() = delegate.get()!!
-}
-
-internal actual fun <T> ThreadLocal(initializer: () -> T): ThreadLocal<T> = ThreadLocalImpl(initializer)
+internal actual val ioDispatcher: CoroutineDispatcher
+    get() = Dispatchers.Default

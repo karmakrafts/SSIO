@@ -7,17 +7,17 @@ androidGradle = "9.5.3" # https://developer.android.com/reference/tools/gradle-a
 androidMinSdk = "26"
 
 ssio = "1.4.0"
-karmaConventions = "1.23.0.329-SNAPSHOT" # https://github.com/karmakrafts/karma-conventions/tags
-kotlin = "2.5.0-RC2" # https://github.com/JetBrains/kotlin/releases
-kotlinWrappers = "2026.11.4" # https://github.com/JetBrains/kotlin-wrappers/releases
+karmaConventions = "1.23.0" # https://github.com/karmakrafts/karma-conventions/tags
+kotlin = "2.5.0" # https://github.com/JetBrains/kotlin/releases
+kotlinWrappers = "2026.11.5" # https://github.com/JetBrains/kotlin-wrappers/releases
 kotlinxIo = "0.9.3" # https://github.com/Kotlin/kotlinx-io/releases
 kotlinxCoroutines = "1.11.0" # https://github.com/Kotlin/kotlinx.coroutines/releases
 kotlinxBenchmark = "0.6.0-rc2" # https://github.com/Kotlin/kotlinx-benchmark/releases
 dokka = "2.3.0" # https://github.com/Kotlin/dokka/releases
 jna = "5.19.1" # https://github.com/java-native-access/jna/tags
-kplatform = "1.3.0.33-SNAPSHOT" # https://github.com/karmakrafts/kPlatform/releases
-filament = "2.4.0.111-SNAPSHOT" # https://github.com/karmakrafts/Filament/releases
-stately = "2.1.0" # https://github.com/touchlab/Stately/releases
+kplatform = "1.3.0" # https://github.com/karmakrafts/kPlatform/releases
+ktls = "1.0.0" # https://github.com/karmakrafts/kTLS/releases
+filament = "2.4.0" # https://github.com/karmakrafts/Filament/releases
 robolectric = "4.18.1" # https://github.com/robolectric/robolectric/releases
 androidxTestCore = "1.7.0" # https://mvnrepository.com/artifact/androidx.test/core
 
@@ -34,8 +34,8 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-runtime", version.ref = "kotlinxBenchmark" }
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 filament-core = { module = "dev.karmakrafts.filament:filament-core", version.ref = "filament" }
+ktls-core = { module = "dev.karmakrafts.ktls:ktls-core", version.ref = "ktls" }
 kplatform-core = { module = "dev.karmakrafts.kplatform:kplatform-core", version.ref = "kplatform" }
-stately-concurrent-collections = { module = "co.touchlab:stately-concurrent-collections", version.ref = "stately" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
 

@@ -16,23 +16,8 @@
 
 package dev.karmakrafts.ssio.api
 
-import kotlin.uuid.Uuid
-import kotlin.native.concurrent.ThreadLocal as ThreadLocalMarker
+import kotlinx.io.files.Path as KxioPath
 
-@ThreadLocalMarker
-private object ThreadLocalStorage {
-    val values: HashMap<Uuid, Any?> = HashMap()
-}
+public actual fun Path.toKxio(): KxioPath = KxioPath(toString())
 
-private class ThreadLocalImpl<T>(
-    private val initializer: () -> T
-) : ThreadLocal<T> {
-    private val id: Uuid = Uuid.random()
-
-    @Suppress("UNCHECKED_CAST")
-    override val value: T
-        get() = ThreadLocalStorage.values.getOrPut(id, initializer) as T
-}
-
-internal actual fun <T> ThreadLocal(initializer: () -> T): ThreadLocal<T> = ThreadLocalImpl(initializer)
-
+public actual fun KxioPath.toSsio(): Path = Path(toString())
