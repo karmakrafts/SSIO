@@ -11,8 +11,8 @@
 
 | Release | Kotlin |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| [![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.maven.apache.org%2Fmaven2%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml)](https://git.karmakrafts.dev/kk/ssio/-/packages) | [![](https://img.shields.io/badge/2.4.0-blue?logo=kotlin&label=kotlin)](https://kotlinlang.org/) |
-| [![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml)](https://git.karmakrafts.dev/kk/ssio/-/packages) | [![](https://img.shields.io/badge/2.5.0--RC2-blue?logo=kotlin&label=kotlin)](https://kotlinlang.org/) |
+| [![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo.maven.apache.org%2Fmaven2%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml)](https://git.karmakrafts.dev/kk/ssio/-/packages) | [![](https://img.shields.io/badge/2.5.0-blue?logo=kotlin&label=kotlin)](https://kotlinlang.org/) |
+| [![](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fdev%2Fkarmakrafts%2Fssio%2Fssio-core%2Fmaven-metadata.xml)](https://git.karmakrafts.dev/kk/ssio/-/packages) | [![](https://img.shields.io/badge/2.5.0-blue?logo=kotlin&label=kotlin)](https://kotlinlang.org/) |
 
 **S**treaming **S**uspend **I**nput **O**utput library for Kotlin Multiplatform.  
 This is an async IO extension for [kotlinx.io](https://github.com/Kotlin/kotlinx-io) based on [the async API proposal](https://github.com/Kotlin/kotlinx-io/issues/163).
@@ -52,6 +52,7 @@ in the `ssio-core` implementation:
 | JS      | NodeJS        | fs.promises    |
 | WASM    | Browser       | OPFS           |
 | WASM    | NodeJS        | fs.promises    |
+| WASM     | WASI         | kotlinx.io     |
 
 > **NOTE:** Implementations marked with an asterisk* are used only when the underlying system supports them.
 
