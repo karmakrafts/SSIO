@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [1.4.0]
+
 ### Changed
 
 - Fixed broken Maven Central publication, due to mismatched staging repositories
