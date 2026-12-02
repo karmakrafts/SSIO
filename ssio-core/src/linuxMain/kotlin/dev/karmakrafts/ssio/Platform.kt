@@ -55,7 +55,8 @@ internal actual fun platformSyncFd(fd: Int) {
     var result: Int
     do {
         result = fsync(fd)
-    } while (result < 0 && errno == EINTR)
+    }
+    while (result < 0 && errno == EINTR)
     if (result < 0) throw IOException("Could not sync file: ${strerror(errno)?.toKStringFromUtf8()}")
 }
 

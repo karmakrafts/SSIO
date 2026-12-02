@@ -96,7 +96,8 @@ internal class NativeFile( // @formatter:off
         var result: Long
         do {
             result = posixRead(fd, buffer, bufferSize.convert()).convert()
-        } while (result < 0 && errno == EINTR)
+        }
+        while (result < 0 && errno == EINTR)
         if (result < 0) throw IOException("Could not read file: ${strerror(errno)?.toKString()}")
         result
     }

@@ -84,8 +84,7 @@ internal object URingDispatcher {
                 val submission = ring.createSubmission()
                 try {
                     action(submission)
-                }
-                catch (throwable: Throwable) {
+                } catch (throwable: Throwable) {
                     ring.discardPendingSubmission()
                     throw throwable
                 }
@@ -95,7 +94,8 @@ internal object URingDispatcher {
                 do {
                     result = ring.submit()
                     if (result == -EINTR || result == -EAGAIN || result == -EBUSY) yield()
-                } while (result == -EINTR || result == -EAGAIN || result == -EBUSY)
+                }
+                while (result == -EINTR || result == -EAGAIN || result == -EBUSY)
                 if (result <= 0) {
                     // Only an unconsumed SQE is safe to release here. In-flight requests
                     // still complete through the CQ, keeping their callers' buffers pinned.

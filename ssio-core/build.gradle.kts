@@ -38,10 +38,17 @@ import dev.karmakrafts.conventions.kotlin.withMacos
 import dev.karmakrafts.conventions.kotlin.withMingw
 import dev.karmakrafts.conventions.kotlin.withNodeJs
 import dev.karmakrafts.conventions.kotlin.withTvos
+import dev.karmakrafts.conventions.kotlin.withWasmWasi
+import dev.karmakrafts.conventions.kotlin.withWasmtime
 import dev.karmakrafts.conventions.kotlin.withWatchos
 import dev.karmakrafts.conventions.kotlin.withWeb
 import dev.karmakrafts.conventions.setProjectInfo
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.internal.testing.TCServiceMessagesTestExecutionSpec
+import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
+import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTestFramework
+import org.jetbrains.kotlin.gradle.utils.processes.ProcessLaunchOptions
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -94,6 +101,32 @@ kotlin {
         withBrowser()
         withNodeJs()
     }
+    withWasmWasi {
+        @OptIn(ExperimentalWasmDsl::class) //
+        withWasmtime {
+            testTask {
+                // Kotlin's Wasmtime test runner does not forward wasmtimeRunArgs (or nodeJsArgs).
+                doFirst {
+                    val task = this as KotlinJsTest
+                    val framework = task.testFramework!!
+                    task.testFramework = object : KotlinJsTestFramework by framework {
+                        override fun createTestExecutionSpec(
+                            task: KotlinJsTest,
+                            launchOpts: ProcessLaunchOptions,
+                            nodeJsArgs: MutableList<String>,
+                            debug: Boolean
+                        ) = (framework.createTestExecutionSpec(task, launchOpts, nodeJsArgs, debug)
+                            as TCServiceMessagesTestExecutionSpec).run {
+                            TCServiceMessagesTestExecutionSpec(
+                                launchOpts, listOf("--dir=.::/") + processArgs, checkExitCode, clientSettings,
+                                dryRunArgs?.let { listOf("--dir=.::/") + it }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
     @OptIn(ExperimentalKotlinGradlePluginApi::class) //
     applyDefaultHierarchyTemplate {
         common {
@@ -118,6 +151,7 @@ kotlin {
             group("nonWeb") {
                 group("jvmAndAndroid")
                 group("native")
+                withWasmWasi()
             }
         }
     }

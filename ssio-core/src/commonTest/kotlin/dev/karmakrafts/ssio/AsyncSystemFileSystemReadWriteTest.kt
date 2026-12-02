@@ -115,13 +115,10 @@ class AsyncSystemFileSystemReadWriteTest : FileSystemTestContext() {
     @Test
     fun readAndWriteSameValueOverlappingCalls() = runTest {
         testReadWrite(
-            0x12345678,
-            { value ->
+            0x12345678, { value ->
                 writeInt(value)
                 testReadWrite(value, AsyncSink::writeIntLe, AsyncSource::readIntLe, ::assertEquals)
-            },
-            AsyncSource::readInt,
-            ::assertEquals
+            }, AsyncSource::readInt, ::assertEquals
         )
     }
 

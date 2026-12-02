@@ -26,8 +26,8 @@ import dev.karmakrafts.ssio.uring.URingCompletionQueueEntry
 import dev.karmakrafts.ssio.uring.isUringAvailable
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.toKStringFromUtf8
+import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.yield
 import platform.posix.getenv

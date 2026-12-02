@@ -49,8 +49,7 @@ class LinuxFileIOTest {
     }
 
     private suspend fun checkReadWrite(
-        source: suspend (Path) -> AsyncRawSource,
-        sink: suspend (Path, Boolean) -> AsyncRawSink
+        source: suspend (Path) -> AsyncRawSource, sink: suspend (Path, Boolean) -> AsyncRawSink
     ) = withPath { path ->
         val data = ByteArray(10003) { (it * 31).toByte() }
         sink(path, false).use { output ->
@@ -91,8 +90,7 @@ class LinuxFileIOTest {
     fun cioReadWrite() = runTest {
         checkReadWrite(
             { CIOFileSource(NativeFile.create(it)) },
-            { path, append -> CIOFileSink(NativeFile.create(path, writable = true, append = append)) }
-        )
+            { path, append -> CIOFileSink(NativeFile.create(path, writable = true, append = append)) })
     }
 
     @Test
